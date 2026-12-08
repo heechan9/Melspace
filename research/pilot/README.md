@@ -2,6 +2,8 @@
 
 공개 채널 하나에서 팹가드의 기존 관리도를 호출하고, 병커의 동일 입력 비교와 폴가드의 저장 결과 대조 방식을 작은 합성 사례에 적용했다. Codex가 작성한 독립 점검 스크립트다. 학습자가 작성할 첫 그래프와 멜스페이스 탐지기는 별도 과제로 남아 있다.
 
+두 표는 [실행한 멜스페이스 코드 `1cd18cf`](https://github.com/heechan9/Melspace/blob/1cd18cf2b4e8dc012d713fa40272254ee17fe1d8/research/pilot/replay.py)의 [저장 결과](../../results/pilot/a1-train-and-synthetic.json)에서 가져왔다. 첫 표는 `shape`, `dtype`, `observed_train`을, 둘째 표는 `synthetic_only`를 사용한다. [당시 저장본](https://github.com/heechan9/Melspace/blob/1cd18cf2b4e8dc012d713fa40272254ee17fe1d8/research/pilot/expected.json)과 현재 파일의 바이트가 같다.
+
 ## 공개 train 점검
 
 PR #7에서 연습용으로 정한 A-1의 첫 열을 사용했다. 첫 절반으로 기준을 계산하고 한 시점을 비운 다음 나머지 train을 확인하는 순서를 센서값 열람 전에 정했다. 이 분할은 이번 탐색에만 쓴다. 원자료 test 배열과 test 성능은 열람·산출하지 않았다.
@@ -33,9 +35,10 @@ Python 3와 NumPy가 필요하다. 두 입력은 저장소 밖에 둔다.
 
 1. [팹가드 고정 소스](https://github.com/heechan9/fabguard-ai/blob/51c6add4ef65aa224b7e49b383e30de646666af9/src/fabguard/spc.py)의 Raw 파일을 `spc.py`로 저장한다.
 2. [공개 데이터](https://www.kaggle.com/datasets/patrickfleith/nasa-anomaly-detection-dataset-smap-msl) ZIP에서 `data/data/train/A-1.npy` 하나를 꺼낸다. 두 파일은 실행 중 이 점검에서 기록한 SHA-256과 대조한다.
-3. 저장소 루트에서 다음을 실행한다. 비교 결과가 같으면 diff 출력이 비어 있다.
+3. 저장소 루트의 Bash에서 다음을 실행한다. 종료 코드 0과 빈 출력은 재실행 결과가 저장본과 일치한다는 뜻이다.
 
-```sh
-python research/pilot/replay.py /path/to/spc.py /path/to/train/A-1.npy > /tmp/melspace-replay.json
-diff -u research/pilot/expected.json /tmp/melspace-replay.json
+```bash
+set -o pipefail
+python research/pilot/replay.py /path/to/spc.py /path/to/train/A-1.npy |
+  diff -u results/pilot/a1-train-and-synthetic.json -
 ```
