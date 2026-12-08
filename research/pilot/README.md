@@ -2,7 +2,7 @@
 
 공개 채널 하나에서 팹가드의 기존 관리도를 호출하고, 병커의 동일 입력 비교와 폴가드의 저장 결과 대조 방식을 작은 합성 사례에 적용했다. Codex가 작성한 독립 점검 스크립트다. 학습자가 작성할 첫 그래프와 멜스페이스 탐지기는 별도 과제로 남아 있다.
 
-두 표는 [실행한 멜스페이스 코드 `1cd18cf`](https://github.com/heechan9/Melspace/blob/1cd18cf2b4e8dc012d713fa40272254ee17fe1d8/research/pilot/replay.py)의 [저장 결과](../../results/pilot/a1-train-and-synthetic.json)에서 가져왔다. 첫 표는 `shape`, `dtype`, `observed_train`을, 둘째 표는 `synthetic_only`를 사용한다. [당시 저장본](https://github.com/heechan9/Melspace/blob/1cd18cf2b4e8dc012d713fa40272254ee17fe1d8/research/pilot/expected.json)과 현재 파일의 바이트가 같다.
+두 표는 [최초 실행한 멜스페이스 코드 `1cd18cf`](https://github.com/heechan9/Melspace/blob/1cd18cf2b4e8dc012d713fa40272254ee17fe1d8/research/pilot/replay.py)의 [저장 결과](../../results/pilot/a1-train-and-synthetic.json)에서 가져왔다. 첫 표는 `shape`, `dtype`, `observed_train`을, 둘째 표는 `synthetic_only`를 사용한다. [당시 저장본](https://github.com/heechan9/Melspace/blob/1cd18cf2b4e8dc012d713fa40272254ee17fe1d8/research/pilot/expected.json)과 현재 파일의 집계값은 같다. 현재 JSON에는 실행 시 대조한 두 SHA-256, 팹가드 커밋, 평가 범위를 담은 `metadata`도 포함했다.
 
 ## 공개 train 점검
 

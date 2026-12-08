@@ -11,6 +11,7 @@ import numpy as np
 
 # Local fingerprints of the two reviewed files, not distributor attestations.
 SOURCE_HASH = "1868c76981af4c03635958b835042ae72604352d3d98fcd0028833d61ddfa476"
+DONOR_COMMIT = "51c6add4ef65aa224b7e49b383e30de646666af9"
 TRAIN_HASH = "ae426533f9d4c6247a5cc1eab89438fed8bf768b0a41d60d42f3a65a7ebc80b0"
 
 
@@ -82,7 +83,15 @@ def main():
     train = np.load(io.BytesIO(checked_bytes(args.train_a1, TRAIN_HASH)), allow_pickle=False)
     donor = types.ModuleType("fabguard_spc")
     exec(compile(source, "pinned_fabguard_spc.py", "exec"), donor.__dict__)
-    print(json.dumps({"channel": "A-1", "input": "train", "shape": list(train.shape),
+    metadata = {
+        "fabguard_commit": DONOR_COMMIT,
+        "fabguard_spc_sha256": SOURCE_HASH,
+        "a1_train_sha256": TRAIN_HASH,
+        "fingerprints": "locally recorded and verified against input bytes",
+        "test_evaluated": False,
+        "synthetic_purpose": "Check indexing and counts at a fixed inspection budget",
+    }
+    print(json.dumps({"metadata": metadata, "channel": "A-1", "input": "train", "shape": list(train.shape),
                       "dtype": str(train.dtype),
                       "observed_train": inspect_train(train[:, 0], donor.individuals_report),
                       "synthetic_only": synthetic_checks(donor.individuals_report)},
