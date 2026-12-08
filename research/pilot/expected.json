@@ -1,0 +1,44 @@
+{
+  "channel": "A-1",
+  "input": "train",
+  "shape": [
+    2880,
+    25
+  ],
+  "dtype": "float64",
+  "observed_train": {
+    "train_fit_gap_later": [
+      1440,
+      1,
+      1439
+    ],
+    "fit_distinct_finite": 1,
+    "later_distinct_finite": 1,
+    "evaluation": "unavailable",
+    "donor_reason": "Baseline variation must be positive and finite",
+    "later_counts": null,
+    "later_alarm_rate": null
+  },
+  "synthetic_only": {
+    "none": {
+      "marked_points": 0,
+      "events_hit": 0,
+      "marked_outside_labels": 0
+    },
+    "all_observed": {
+      "marked_points": 99,
+      "events_hit": 2,
+      "marked_outside_labels": 95
+    },
+    "spc": {
+      "marked_points": 5,
+      "events_hit": 2,
+      "marked_outside_labels": 1
+    },
+    "first_five_observed": {
+      "marked_points": 5,
+      "events_hit": 0,
+      "marked_outside_labels": 5
+    }
+  }
+}
