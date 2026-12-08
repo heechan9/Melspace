@@ -1,6 +1,6 @@
 # 기존 프로젝트 → MelSpace 대입·수정 계획
 
-> 아래 내용은 최초 기획 당시의 계획입니다. 이후 수행한 독립 탐색은 [A-1 train 파일럿](../research/pilot/README.md)에 기록했습니다.
+> 아래 내용은 최초 기획 당시의 계획입니다. 이후 [A-1 학습 파일럿](../research/pilot/README.md)과 [81개 채널 화면 및 고정 관리도 평가](../research/channels/README.md)를 구현·실행했습니다.
 > 원칙: 원본 저장소는 수정하지 않는다. 필요한 로직은 이해한 뒤 새 저장소에 다시 작성하고, 출처(파일·커밋)를 주석과 문서에 남긴다.
 > 커밋 기준: FabGuard `519654e`, Bunkering `7884e97`, Judicial `25d15f9`, Adversarial(포크) `9b64b8e`, TriGuard `d0db55a`, AU Job Atlas `6fb24fa`, telemanom `master`(Apache 2.0).
 
