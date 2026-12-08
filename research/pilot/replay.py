@@ -57,6 +57,15 @@ def synthetic_checks(report):
     fixture[50] = None
     fit = [-1.0, 1.0] * 10
     observations = report(fit + fixture, len(fit))["observations"]
+    expected_rows = range(len(fit) + 1, len(fit) + len(fixture) + 1)
+    if [row["row"] for row in observations] != list(expected_rows):
+        raise ValueError("Synthetic observations must cover all 100 positions once, in order")
+    for index, row in enumerate(observations):
+        expected_status = ("unknown" if index == 50 else
+                           "above_limit" if index in {20, 21, 70, 71, 91} else
+                           "within_limits")
+        if row["status"] != expected_status or row["value"] != fixture[index]:
+            raise ValueError(f"Synthetic donor value or status changed at index {index}")
     alarms = {row["row"] - len(fit) - 1 for row in observations
               if row["status"] in {"above_limit", "below_limit"}}
     unknown = {row["row"] - len(fit) - 1 for row in observations if row["status"] == "unknown"}
