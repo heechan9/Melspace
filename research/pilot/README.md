@@ -31,7 +31,7 @@ PR #7에서 연습용으로 정한 A-1의 첫 열을 사용했다. 첫 절반으
 
 ## 재실행
 
-Python 3와 NumPy가 필요하다. 두 입력은 저장소 밖에 둔다.
+Bash에서 `python3`으로 실행되는 환경에 NumPy가 설치돼 있어야 한다. 두 입력은 저장소 밖에 둔다.
 
 1. [팹가드 고정 소스](https://github.com/heechan9/fabguard-ai/blob/51c6add4ef65aa224b7e49b383e30de646666af9/src/fabguard/spc.py)의 Raw 파일을 `spc.py`로 저장한다.
 2. [공개 데이터](https://www.kaggle.com/datasets/patrickfleith/nasa-anomaly-detection-dataset-smap-msl) ZIP에서 `data/data/train/A-1.npy` 하나를 꺼낸다. 두 파일은 실행 중 이 점검에서 기록한 SHA-256과 대조한다.
@@ -39,6 +39,6 @@ Python 3와 NumPy가 필요하다. 두 입력은 저장소 밖에 둔다.
 
 ```bash
 set -o pipefail
-python research/pilot/replay.py /path/to/spc.py /path/to/train/A-1.npy |
+python3 research/pilot/replay.py /path/to/spc.py /path/to/train/A-1.npy |
   diff -u results/pilot/a1-train-and-synthetic.json -
 ```
