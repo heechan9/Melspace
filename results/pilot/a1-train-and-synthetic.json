@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "fabguard_commit": "51c6add4ef65aa224b7e49b383e30de646666af9",
+    "fabguard_spc_sha256": "1868c76981af4c03635958b835042ae72604352d3d98fcd0028833d61ddfa476",
+    "a1_train_sha256": "ae426533f9d4c6247a5cc1eab89438fed8bf768b0a41d60d42f3a65a7ebc80b0",
+    "fingerprints": "locally recorded and verified against input bytes",
+    "test_evaluated": false,
+    "scaling_limit": "Test uses test extrema. Whether train uses the same scale is unconfirmed.",
+    "synthetic_event_matching": "Each labelled event counts once if it contains any marked index.",
+    "synthetic_purpose": "Check indexing and counts at a fixed inspection budget"
+  },
+  "channel": "A-1",
+  "input": "train",
+  "shape": [
+    2880,
+    25
+  ],
+  "dtype": "float64",
+  "observed_train": {
+    "train_fit_gap_later": [
+      1440,
+      1,
+      1439
+    ],
+    "fit_distinct_finite": 1,
+    "later_distinct_finite": 1,
+    "evaluation": "unavailable",
+    "donor_reason": "Baseline variation must be positive and finite",
+    "later_counts": null,
+    "later_alarm_rate": null
+  },
+  "synthetic_only": {
+    "none": {
+      "marked_points": 0,
+      "events_hit": 0,
+      "marked_outside_labels": 0
+    },
+    "all_observed": {
+      "marked_points": 99,
+      "events_hit": 2,
+      "marked_outside_labels": 95
+    },
+    "spc": {
+      "marked_points": 5,
+      "events_hit": 2,
+      "marked_outside_labels": 1
+    },
+    "first_five_observed": {
+      "marked_points": 5,
+      "events_hit": 0,
+      "marked_outside_labels": 5
+    }
+  }
+}
