@@ -1,8 +1,13 @@
+import hashlib
+import io
+import tempfile
 import unittest
+from pathlib import Path
+from zipfile import ZipFile
 
 import numpy as np
 
-from evaluate import assess, freeze_train, intervals, label_intervals, score
+from evaluate import archive_snapshot, assess, freeze_train, intervals, label_intervals, score
 
 
 class ChannelTests(unittest.TestCase):
@@ -11,6 +16,18 @@ class ChannelTests(unittest.TestCase):
         limits = freeze_train(train)["limits"]
         train[30:] = 1000
         self.assertEqual(freeze_train(train)["limits"], limits)
+
+    def test_archive_replaced_after_snapshot(self):
+        payload = io.BytesIO()
+        with ZipFile(payload, "w") as fixture:
+            fixture.writestr("example", b"original")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "telemetry.zip"
+            path.write_bytes(payload.getvalue())
+            with archive_snapshot(path) as (archive, fingerprint):
+                path.write_bytes(b"replacement")
+                self.assertEqual(archive.read("example"), b"original")
+                self.assertEqual(fingerprint, hashlib.sha256(payload.getvalue()).hexdigest())
 
     def test_fit_holds(self):
         self.assertEqual(freeze_train(np.ones(36))["hold"], "constant_fit")

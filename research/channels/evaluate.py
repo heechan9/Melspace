@@ -8,6 +8,7 @@ import math
 import re
 import tempfile
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -76,21 +77,32 @@ def freeze_train(values):
                 validation_alarm_points=int(marked.sum()))
 
 
-def make_freeze(path):
-    with ZipFile(path) as archive:
-        rows = catalog(archive)
-        channels = {}
-        for key, entries in rows.items():
-            if len(entries) != 1:
-                channels[key] = {"hold": "duplicate_label_rows", "label_rows": len(entries)}
-                continue
-            train, fingerprint = telemetry(archive, "train", key)
-            channels[key] = dict(freeze_train(train), train_sha256=fingerprint)
-        return {"protocol_sha256": file_hash(HERE / "protocol.json"),
-                "evaluator_sha256": file_hash(Path(__file__)),
-                "archive_sha256": file_hash(path), "labels_sha256": digest(archive.read(LABELS)),
-                "channels": channels}
+@contextmanager
+def archive_snapshot(path):
+    fingerprint = hashlib.sha256()
+    with tempfile.TemporaryFile() as snapshot:
+        with path.open("rb") as source:
+            while chunk := source.read(1024 * 1024):
+                fingerprint.update(chunk)
+                snapshot.write(chunk)
+        snapshot.seek(0)
+        with ZipFile(snapshot) as archive:
+            yield archive, fingerprint.hexdigest()
 
+
+def make_freeze(archive, archive_hash):
+    rows = catalog(archive)
+    channels = {}
+    for key, entries in rows.items():
+        if len(entries) != 1:
+            channels[key] = {"hold": "duplicate_label_rows", "label_rows": len(entries)}
+            continue
+        train, fingerprint = telemetry(archive, "train", key)
+        channels[key] = dict(freeze_train(train), train_sha256=fingerprint)
+    return {"protocol_sha256": file_hash(HERE / "protocol.json"),
+            "evaluator_sha256": file_hash(Path(__file__)),
+            "archive_sha256": archive_hash, "labels_sha256": digest(archive.read(LABELS)),
+            "channels": channels}
 
 def intervals(mask):
     edges = np.diff(np.r_[False, mask, False].astype(np.int8))
@@ -168,11 +180,11 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def run(args):
+def run(args, archive, archive_hash):
     from report import chart_image, write_report
     lock = json.loads(args.freeze.read_text(encoding="utf-8"))
     frozen = lock["plan"]
-    if lock["sha256"] != digest(canonical(frozen)) or frozen != make_freeze(args.archive):
+    if lock["sha256"] != digest(canonical(frozen)) or frozen != make_freeze(archive, archive_hash):
         raise ValueError("Freeze differs from the current code, protocol, archive or fit. Prepare again.")
     keys = list(frozen["channels"]) if args.channel is None else sorted(set(args.channel))
     bad = set(keys) - frozen["channels"].keys()
@@ -182,7 +194,7 @@ def run(args):
         raise ValueError(f"Choose a new output directory: {args.out}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     records, images = [], []
-    with tempfile.TemporaryDirectory(dir=args.out.parent) as tmp, ZipFile(args.archive) as archive:
+    with tempfile.TemporaryDirectory(dir=args.out.parent) as tmp:
         stage = Path(tmp) / "report"
         stage.mkdir()
         rows = catalog(archive)
@@ -193,7 +205,8 @@ def run(args):
             records.append(record)
             images.append(chart_image(values, record, fit, marked))
         holds = Counter(r["hold"] for r in records if r["hold"])
-        report = {"freeze_sha256": lock["sha256"], "protocol_sha256": frozen["protocol_sha256"],
+        report = {"reporter_sha256": file_hash(HERE / "report.py"),
+                  "freeze_sha256": lock["sha256"], "protocol_sha256": frozen["protocol_sha256"],
                   "archive_sha256": frozen["archive_sha256"], "catalog_channels": len(frozen["channels"]),
                   "requested": len(keys), "processed": len(records), "scored": len(records)-sum(holds.values()),
                   "held": dict(sorted(holds.items())), "scope": "Offline test; train/test scale equivalence unknown.",
@@ -223,13 +236,15 @@ def main():
     if args.action == "list":
         with ZipFile(args.archive) as archive:
             print("\n".join(catalog(archive)))
-    elif args.action == "prepare":
-        plan = make_freeze(args.archive)
-        with args.freeze.open("x", encoding="utf-8") as out:
-            json.dump({"sha256": digest(canonical(plan)), "plan": plan}, out, indent=2, allow_nan=False)
-            out.write("\n")
-    else:
-        run(args)
+        return
+    with archive_snapshot(args.archive) as (archive, archive_hash):
+        if args.action == "prepare":
+            plan = make_freeze(archive, archive_hash)
+            with args.freeze.open("x", encoding="utf-8") as out:
+                json.dump({"sha256": digest(canonical(plan)), "plan": plan}, out, indent=2, allow_nan=False)
+                out.write("\n")
+        else:
+            run(args, archive, archive_hash)
 
 
 if __name__ == "__main__":
