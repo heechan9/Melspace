@@ -5,6 +5,8 @@
     "a1_train_sha256": "ae426533f9d4c6247a5cc1eab89438fed8bf768b0a41d60d42f3a65a7ebc80b0",
     "fingerprints": "locally recorded and verified against input bytes",
     "test_evaluated": false,
+    "scaling_limit": "Test uses test extrema. Whether train uses the same scale is unconfirmed.",
+    "synthetic_event_matching": "Each labelled event counts once if it contains any marked index.",
     "synthetic_purpose": "Check indexing and counts at a fixed inspection budget"
   },
   "channel": "A-1",

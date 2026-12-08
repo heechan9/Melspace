@@ -89,6 +89,8 @@ def main():
         "a1_train_sha256": TRAIN_HASH,
         "fingerprints": "locally recorded and verified against input bytes",
         "test_evaluated": False,
+        "scaling_limit": "Test uses test extrema. Whether train uses the same scale is unconfirmed.",
+        "synthetic_event_matching": "Each labelled event counts once if it contains any marked index.",
         "synthetic_purpose": "Check indexing and counts at a fixed inspection budget",
     }
     print(json.dumps({"metadata": metadata, "channel": "A-1", "input": "train", "shape": list(train.shape),
