@@ -46,6 +46,14 @@
 
 두 표에 3시점 묶음을 적용한 결과는 추가 탐색입니다. 지속 경보 표시는 채널별 학습 후반부의 최장 연속 경보보다 길고 20시점 이상일 때 연속 구간마다 한 번 발생합니다. 주 비교는 한 표 이상 기준이며, 두 표 비교에서도 이 표시 기준은 고정합니다. 경보가 이어진 채로 사건을 덮는 문제는 묶음 처리만으로 해결되지 않습니다.
 
+## 같은 시험 파일을 쓴 두 채널을 빼면
+
+[사후 입력 대조](../../results/channels/notification_audit.json)에서 81개 채널의 시험 파일은 80종이었습니다. P-10과 P-14의 시험 배열 파일 전체와 첫 열이 모두 일치합니다. 학습 파일과 라벨 범위는 다릅니다. 공개 기록만으로 같은 파일이 쓰인 이유를 확인할 수 없습니다.
+
+학습 앞 절반의 최솟값과 최댓값 범위를 벗어난 시험 시점은 P-10이 1,483/6,100개, P-14가 6,099/6,100개였습니다. 이 수치는 학습과 시험 분포를 확인하기 위한 지표입니다. 센서 고장으로 해석하지 않습니다.
+
+두 채널을 모두 제외한 5개 채널에서는 3시점 묶음으로 알림이 337→231건, 라벨 밖 시작이 328→223건으로 바뀌었습니다. 사건 안에 새 알림이 있던 5/7건의 첫 시점은 모두 유지됐습니다. 제외 전 결과와 함께 보존한 민감도 분석입니다. 나머지 채널의 독립성까지 보장하지 않습니다.
+
 ## 재현
 
 기존 평가와 같은 [공개 ZIP](README.md#실행)을 사용합니다. Python 3.11 이상과 NumPy가 필요합니다. 빈 출력 경로를 지정하세요.
@@ -53,6 +61,7 @@
 ```sh
 python -m unittest discover -s research/channels -v
 python research/channels/notification.py telemetry.zip --out results/local-notifications
+python research/channels/notification_audit.py telemetry.zip --out results/local-notifications/audit.json
 ```
 
 기존 학습 해시와 ZIP을 대조한 뒤 학습 자료로 채널별 조건을 정합니다. summary.json은 위 집계 파일과 비교할 수 있습니다. review.json은 사건별 시점 차이가 포함된 로컬 상세 파일입니다. any는 공통 집단에서 한 표 이상, 추가 집단에서 단일값 기준을 뜻합니다. first_open의 null은 새 시작이 없음을, 0은 사건 첫 시점에 알렸음을 뜻합니다. screen의 review는 추가 검토 후보입니다.

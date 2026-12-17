@@ -1,0 +1,112 @@
+{
+  "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
+  "channels": 81,
+  "common_without_repeats": {
+    "excluded": [
+      "P-10",
+      "P-14"
+    ],
+    "methods": {
+      "any": {
+        "active": 3836,
+        "events": 7,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 286,
+        "notified": 5,
+        "opens": 337,
+        "outside_active": 3178,
+        "outside_opens": 328,
+        "overlap": 7,
+        "persistent_flags": 7,
+        "raw_outside_runs": 327,
+        "raw_runs": 337,
+        "upgrades": 30
+      },
+      "gap3": {
+        "active": 3836,
+        "events": 7,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 205,
+        "notified": 5,
+        "opens": 231,
+        "outside_active": 3178,
+        "outside_opens": 223,
+        "overlap": 7,
+        "persistent_flags": 7,
+        "raw_outside_runs": 327,
+        "raw_runs": 337,
+        "screen": "review",
+        "upgrades": 42
+      },
+      "majority": {
+        "active": 1518,
+        "events": 7,
+        "later": 1,
+        "lost": 1,
+        "low_at_open": 0,
+        "notified": 6,
+        "opens": 115,
+        "outside_active": 1161,
+        "outside_opens": 87,
+        "overlap": 6,
+        "persistent_flags": 5,
+        "raw_outside_runs": 85,
+        "raw_runs": 115,
+        "upgrades": 0
+      },
+      "majority_grouped": {
+        "active": 1518,
+        "events": 7,
+        "later": 1,
+        "lost": 0,
+        "low_at_open": 0,
+        "notified": 6,
+        "opens": 85,
+        "outside_active": 1161,
+        "outside_opens": 68,
+        "overlap": 6,
+        "persistent_flags": 5,
+        "raw_outside_runs": 85,
+        "raw_runs": 115,
+        "upgrades": 0
+      }
+    },
+    "remaining": [
+      "F-1",
+      "M-7",
+      "S-1",
+      "T-8",
+      "T-9"
+    ]
+  },
+  "diagnostics": {
+    "P-10": {
+      "outside_fit_range": 1483,
+      "test_observed": 6100,
+      "unique_label_sets": 2,
+      "unique_train_files": 2
+    },
+    "P-14": {
+      "outside_fit_range": 6099,
+      "test_observed": 6100,
+      "unique_label_sets": 2,
+      "unique_train_files": 2
+    }
+  },
+  "distinct_files": 80,
+  "distinct_signals": 80,
+  "repeated_signals": [
+    [
+      "P-10",
+      "P-14"
+    ]
+  ],
+  "repeated_test_files": [
+    [
+      "P-10",
+      "P-14"
+    ]
+  ]
+}
