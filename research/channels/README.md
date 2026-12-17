@@ -2,6 +2,8 @@
 
 브라우저에서 채널을 고르면 센서값, 정답 구간, 관리한계, 경보 위치를 같은 축에서 볼 수 있습니다. 평가 가능한 채널에는 사건별 첫 경보 지연이 표시됩니다. 보류 채널에서는 센서 그래프와 보류 이유를 볼 수 있습니다.
 
+[후속 실험에서 세 탐지기와 같은 점검량의 결과를 비교했습니다.](TEMPORAL.md) 아래 실행 방법은 첫 고정 관리도용입니다.
+
 ## 실행
 
 Python 3.11 이상이 필요합니다. [공개 Kaggle 데이터](https://www.kaggle.com/datasets/patrickfleith/nasa-anomaly-detection-dataset-smap-msl)를 ZIP으로 내려받으세요. 이 평가에서 사용한 ZIP에는 루트에 `labeled_anomalies.csv`, 그 아래 `data/data/train`과 `data/data/test`가 있습니다. 아래 명령은 저장소 루트에서 실행합니다.

@@ -1,0 +1,20 @@
+{
+  "scope": "Exploratory reuse of previously viewed, test-extrema-scaled data. Train scale and stability unknown.",
+  "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
+  "source_sha256": {
+    "evaluate.py": "548d8051865811aa5e04f36a0650680143a9250dfea1131519558a976f328568",
+    "temporal_rules.py": "08030efb5ccbc19dc45629a50415c8c327979fd7f1293cd548349c914dae7f9a",
+    "temporal_protocol.json": "4962fb3f9fd0dbd2e8b25443ad67b12cd18c986336a7a4823e2cc27bf9279ee7"
+  },
+  "fitted_plan_sha256": "66a524f8e8143914973309402bec528d4f3481019c9d599b1dc015f844668ee4",
+  "catalog": 81,
+  "held": {
+    "constant_fit": 17,
+    "duplicate_label_rows": 1
+  },
+  "calibrated": {
+    "shewhart": 57,
+    "ewma": 31,
+    "cusum": 7
+  }
+}
