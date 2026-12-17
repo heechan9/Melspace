@@ -1,0 +1,13 @@
+{
+  "status": "Exploratory follow-up on previously seen data. No new thresholds selected on test labels.",
+  "baseline": "PR #10 fixed temporal lock. Seven common channels. Any of three is the reference. Majority, unanimity and exactly one are diagnostics.",
+  "primary_gap": 3,
+  "sensitivity_gaps": [1, 5, 10],
+  "train_gaps": [0, 1, 3, 5, 10],
+  "training": "For each channel, use the first gap reducing starts by at least 20 percent on the validation half of train, provided at least five raw starts. Otherwise zero. Fit each pool independently.",
+  "persistent": "Flag once per uninterrupted raw run at max(20, 1 + longest validation run) samples. Diagnostic only. Never silence or backfill.",
+  "notification": "Open on the first true sample. Link subsequent raw starts if at most gap observed quiet samples separate them from the previous true sample. Missing resets. No fills. Score actual opening indices and raw overlapping events separately. Track single-only vs escalated tickets without future information at opening.",
+  "screen": "No lost or later first notification in previously notified events; fewer out-of-label notification starts. Reject global replacement on any failed primary or stress cohort. No deployment decision.",
+  "stress": "Separate non-common channels that have a Shewhart threshold. Replay this detector alone against itself, never count missing votes as negatives. No pooled results.",
+  "scope": "Anonymous sample indices. All timing is in samples, never seconds. Use inclusive event bounds."
+}
