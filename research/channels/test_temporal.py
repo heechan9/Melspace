@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from temporal import (aggregate_inspections, aggregate_scores, evaluate_channel,
-                      inspect, selected_indices)
+                      inspect, selected_indices, summarize)
 from temporal_rules import GRIDS, choose_threshold, fit_channel, statistics_for
 
 
@@ -64,6 +64,22 @@ class TemporalTests(unittest.TestCase):
         self.assertEqual((m["both"], m["gained"], m["lost"], m["neither"]), (1, 2, 1, 1))
         self.assertEqual((m["hits"], m["hit_points"]), (3, 2))
         self.assertEqual(result["k"], 2)
+
+    def test_shared_and_method_holds_are_separate(self):
+        sample = np.array([0., 1., 2.])
+        row = {"num_values": "3", "anomaly_sequences": "[[1,2]]"}
+        fit = fit_channel(np.tile([-1., 1.], 20))
+        fit["calibration"]["cusum"]["threshold"] = None
+        records = {"A-1": evaluate_channel({"hold": "constant_fit"}, row, sample),
+                   "A-2": evaluate_channel(fit, row, sample)}
+        summary = summarize(records, {})
+        self.assertEqual(summary["held"], {"constant_fit": 1})
+        coverage = summary["detector_coverage"]
+        self.assertEqual(coverage["cusum"], {"eligible": 1, "calibration_failed": 1,
+                                             "evaluated": 0, "held_total": 2})
+        self.assertEqual(coverage["ewma"]["evaluated"], 1)
+        self.assertEqual(summary["common"]["channels"], 0)
+        self.assertEqual(summary["budget"]["channels"], 1)
 
     def test_failed_calibration_can_still_be_ranked(self):
         fit = fit_channel(np.r_[np.tile([-1., 1.], 10), 0., np.full(19, 100.)])

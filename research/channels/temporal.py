@@ -10,7 +10,7 @@ import numpy as np
 
 from evaluate import (HERE, archive_snapshot, assess, canonical, catalog, digest,
                       file_hash, intervals, label_intervals, make_freeze, ratio,
-                      score, telemetry, write_json)
+                      score, telemetry)
 from temporal_rules import GRIDS, INSPECTION_PERCENT, SCOPE, lock_for, statistics_for, train_plan
 
 RESULTS = HERE.parents[1] / "results" / "channels"
@@ -118,6 +118,16 @@ def aggregate_inspections(budgets):
 def summarize(channels, original):
     scores = {name: {key: row["methods"][name]["score"] for key, row in channels.items()
                      if row["methods"] and row["methods"][name]["score"] is not None} for name in GRIDS}
+    shared_holds = Counter(row["hold"] for row in channels.values() if row["hold"])
+    eligible = len(channels) - sum(shared_holds.values())
+    coverage = {}
+    for name, evaluated in scores.items():
+        failures = sum(row["methods"][name]["hold"] == "calibration_failed"
+                       for row in channels.values() if not row["hold"])
+        if failures + len(evaluated) != eligible:
+            raise ValueError("Detector coverage does not reconcile with the eligible pool")
+        coverage[name] = {"eligible": eligible, "calibration_failed": failures,
+                          "evaluated": len(evaluated), "held_total": len(channels) - len(evaluated)}
     common = sorted(set.intersection(*(set(rows) for rows in scores.values())))
     all_four = sorted(set(common) & original.keys())
 
@@ -126,7 +136,7 @@ def summarize(channels, original):
                 "methods": {name: aggregate_scores([rows[key] for key in keys]) for name, rows in methods.items()}}
 
     return {"scope": SCOPE, "catalog": len(channels),
-            "held": dict(Counter(row["hold"] for row in channels.values() if row["hold"])),
+            "held": dict(shared_holds), "detector_coverage": coverage,
             "detectors": {name: aggregate_scores(list(rows.values())) for name, rows in scores.items()},
             "common": matched(common, scores),
             "with_original": matched(all_four, {"original": original, **scores}),
@@ -136,7 +146,7 @@ def summarize(channels, original):
 def write_channel_table(path, channels):
     """One row per channel. An empty alarm count is distinct from a measured zero."""
     columns = ["channel", "hold", "observed", "events", "reviewed", "periodic_hits", "periodic_hit_points"]
-    fields = ["threshold", "alarm_hits", "episodes", "false_episodes", "review_hits", "review_hit_points"]
+    fields = ["hold", "threshold", "alarm_hits", "episodes", "false_episodes", "review_hits", "review_hit_points"]
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(columns + [f"{name}_{field}" for name in GRIDS for field in fields])
@@ -149,7 +159,7 @@ def write_channel_table(path, channels):
                 method = row["methods"].get(name, {})
                 alarms = method.get("score") or {}
                 ranked = budget.get(name, {})
-                values.extend([method.get("threshold"), alarms.get("hits"), alarms.get("alarm_intervals"),
+                values.extend([row["hold"] or method.get("hold"), method.get("threshold"), alarms.get("hits"), alarms.get("alarm_intervals"),
                                alarms.get("false_alarm_intervals"), ranked.get("hits"), ranked.get("hit_points")])
             writer.writerow(values)
 
@@ -184,8 +194,9 @@ def run(path, out, lock_path):
         stage.mkdir()
         write_channel_table(stage / "channels.csv", channels)
         summary["channel_table_sha256"] = file_hash(stage / "channels.csv")
-        write_json(stage / "summary.json", summary)
-        write_json(stage / "training.json", plan)
+        for filename, payload in (("summary.json", summary), ("training.json", plan)):
+            encoded = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+            (stage / filename).write_bytes(encoded.encode("utf-8"))
         (stage / "temporal.json").write_bytes(canonical(dict(summary, channels=channels)))
         if out.exists():
             raise ValueError("Output appeared while running")
