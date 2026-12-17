@@ -4,13 +4,21 @@
 
 두 방법의 점검 부담은 달랐습니다. S-1에서 EWMA 경보 17구간 중 4개, CUSUM 113구간 중 112개가 라벨 밖에 있었습니다. D-16에서는 단일값과 EWMA 모두 놓쳤고 CUSUM은 경보 기준을 정하지 못했습니다. **기존 방식과 새 세 방법을 모두 비교할 수 있는 채널은 S-1 하나**입니다. 이 사례만으로 탐지기를 교체하지 않습니다.
 
-[이전 고정 관리도](README.md) · [사전 고정한 새 규칙과 학습 결과 해시](https://github.com/heechan9/Melspace/commit/67b11e12eace2ea0818b40b6d30c9968efb5d491) · [실행 코드](https://github.com/heechan9/Melspace/commit/dcae8325fcd3f980b4942bab5af04350ddcaaaad) · [집계 JSON](../../results/channels/temporal_summary.json) · [채널별 CSV](../../results/channels/temporal_channels.csv)
+[이전 고정 관리도](README.md) · [사전 고정한 새 규칙과 학습 결과 해시](https://github.com/heechan9/Melspace/commit/67b11e12eace2ea0818b40b6d30c9968efb5d491) · [실행 코드](https://github.com/heechan9/Melspace/commit/4610494c26e26c90a35e151d85fcddebbccbfc55) · [집계 JSON](../../results/channels/temporal_summary.json) · [채널별 CSV](../../results/channels/temporal_channels.csv)
 
 ## 세 탐지기가 같은 사건을 잡았을까
 
 학습 구간 앞 절반의 평균과 표본 표준편차를 사용합니다. 한 시점을 건너뛰고 학습 구간의 나머지에서 경보로 표시되는 관측값이 5% 이하가 되는 첫 기준을 선택합니다. 이 비율은 시험 구간의 오경보율을 보장하지 않습니다. 모든 후보가 실패하면 해당 방법의 경보 평가는 보류합니다.
 
 기존 관리도는 기준 구간에서 관리한계를 벗어나면 채널을 보류했습니다. 새 실험은 이 조건을 적용하지 않으므로 기준 구간의 안정성을 보장하지 못합니다. 81개 중 기준값이 일정한 17개와 라벨 행이 중복된 P-2를 보류합니다. 나머지 63개 중 단일값 57개, EWMA 31개, CUSUM 7개에서 경보 기준이 정해졌습니다. 각 방법이 평가할 수 있는 채널 수와 실제 탐지 성능을 구분합니다.
+
+집계 JSON의 `held`는 세 방법 모두 보류한 18개 채널만 셉니다. `detector_coverage`는 이 18개를 제외한 뒤 각 방법에서 경보 기준을 정하지 못한 수를 따로 셉니다. CSV의 방법별 `*_hold` 열에서 해당 사유를 볼 수 있습니다.
+
+| 방법 | 공통 보류 | 추가로 기준 설정 실패 | 총 경보 평가 보류 | 평가 완료 |
+|---|---:|---:|---:|---:|
+| 단일값 | 18 | 6 | 24 | 57 |
+| 이동평균 | 18 | 32 | 50 | 31 |
+| 누적합 | 18 | 56 | 74 | 7 |
 
 **공통 7개 채널**은 F-1, M-7, P-10, P-14, S-1, T-8, T-9입니다. 같은 9개 사건 중 잡은 수는 같아도 놓친 사건과 라벨 밖 경보 수가 다릅니다.
 

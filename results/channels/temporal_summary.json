@@ -5,6 +5,26 @@
     "constant_fit": 17,
     "duplicate_label_rows": 1
   },
+  "detector_coverage": {
+    "shewhart": {
+      "eligible": 63,
+      "calibration_failed": 6,
+      "evaluated": 57,
+      "held_total": 24
+    },
+    "ewma": {
+      "eligible": 63,
+      "calibration_failed": 32,
+      "evaluated": 31,
+      "held_total": 50
+    },
+    "cusum": {
+      "eligible": 63,
+      "calibration_failed": 56,
+      "evaluated": 7,
+      "held_total": 74
+    }
+  },
   "detectors": {
     "shewhart": {
       "events": 76,
@@ -242,8 +262,8 @@
     "labelled_observed_points": 50085
   },
   "lock_sha256": "ac4d7ecf629d85ac943a933f5c122fe260fbe9e25a0d2bafc15386998f3b1cba",
-  "evaluator_sha256": "e3a65c8969e5e23582940597143009b1b9e7c35d30aaf70149120e327068ccf0",
+  "evaluator_sha256": "6613ec3dbb4be21ef407f32096a28be2e4bff0833263cfcb4be36f2cb193129a",
   "original_freeze_sha256": "e2fe67acdb5b5ae7ae88ff1c6fe1092c69dfeeaff98b1657ef1619470197d317",
   "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
-  "channel_table_sha256": "bac0f8822e9f85c5899ac61adb7d5db1de9b8d9a60ad59cd2688dae37980d482"
+  "channel_table_sha256": "2e3400fb65376c20e09df7adf0ce0cf017d21f505b36506f31712adb2b63f0ab"
 }
