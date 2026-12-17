@@ -7,3 +7,7 @@
 /results/channels/temporal_lock.json text eol=lf
 /results/channels/temporal_summary.json text eol=lf
 /results/channels/temporal_channels.csv text eol=lf
+/research/channels/notification*.py text eol=lf
+/research/channels/notification_protocol.json text eol=lf
+/results/channels/notification_summary.json text eol=lf
+/results/channels/notification_audit.json text eol=lf

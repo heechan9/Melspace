@@ -1,0 +1,2291 @@
+{
+  "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
+  "code_sha256": "3a636eae61fd5c8205ece67f8fb9e3d14ba7a45a1ccce90e8bc12bb1c8cc723e",
+  "common": {
+    "channels": {
+      "F-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 166,
+            "outside_opens": 165,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 199,
+            "outside_opens": 197,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 134,
+            "outside_opens": 133,
+            "persistent_flags": 1
+          },
+          "majority": {
+            "later": 0,
+            "lost": 1,
+            "notified": 0,
+            "opens": 61,
+            "outside_opens": 61,
+            "persistent_flags": 0
+          },
+          "majority_grouped": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 43,
+            "outside_opens": 43,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 1,
+          "persistent": 20,
+          "validation_runs": 35
+        }
+      },
+      "M-7": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 2,
+            "outside_opens": 1,
+            "persistent_flags": 2
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 2,
+            "outside_opens": 1,
+            "persistent_flags": 2
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 2,
+            "outside_opens": 1,
+            "persistent_flags": 2
+          },
+          "majority": {
+            "later": 1,
+            "lost": 0,
+            "notified": 1,
+            "opens": 2,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "majority_grouped": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 2,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "P-10": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 11,
+            "outside_opens": 11,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 14,
+            "outside_opens": 14,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 11,
+            "outside_opens": 11,
+            "persistent_flags": 1
+          },
+          "majority": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 58,
+            "outside_opens": 57,
+            "persistent_flags": 1
+          },
+          "majority_grouped": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 40,
+            "outside_opens": 39,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 3,
+          "persistent": 21,
+          "validation_runs": 29
+        }
+      },
+      "P-14": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "majority": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "majority_grouped": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 10,
+          "persistent": 25,
+          "validation_runs": 20
+        }
+      },
+      "S-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 75,
+            "outside_opens": 74,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 113,
+            "outside_opens": 112,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 75,
+            "outside_opens": 74,
+            "persistent_flags": 1
+          },
+          "majority": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 17,
+            "outside_opens": 4,
+            "persistent_flags": 1
+          },
+          "majority_grouped": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 9,
+            "outside_opens": 4,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 3,
+          "persistent": 20,
+          "validation_runs": 25
+        }
+      },
+      "T-8": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 22,
+            "outside_opens": 17,
+            "persistent_flags": 2
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 22,
+            "outside_opens": 17,
+            "persistent_flags": 2
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 19,
+            "outside_opens": 14,
+            "persistent_flags": 2
+          },
+          "majority": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 24,
+            "outside_opens": 18,
+            "persistent_flags": 0
+          },
+          "majority_grouped": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 23,
+            "outside_opens": 17,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 3
+        }
+      },
+      "T-9": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "majority": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 11,
+            "outside_opens": 3,
+            "persistent_flags": 3
+          },
+          "majority_grouped": {
+            "later": 1,
+            "lost": 0,
+            "notified": 2,
+            "opens": 8,
+            "outside_opens": 3,
+            "persistent_flags": 3
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      }
+    },
+    "size": 7,
+    "summary": {
+      "adaptive": {
+        "active": 14061,
+        "events": 9,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 235,
+        "notified": 5,
+        "opens": 278,
+        "outside_active": 13091,
+        "outside_opens": 270,
+        "overlap": 9,
+        "persistent_flags": 9,
+        "raw_outside_runs": 340,
+        "raw_runs": 352,
+        "screen": "review",
+        "upgrades": 36
+      },
+      "all": {
+        "active": 7692,
+        "events": 9,
+        "later": 1,
+        "lost": 2,
+        "low_at_open": 0,
+        "notified": 6,
+        "opens": 52,
+        "outside_active": 7344,
+        "outside_opens": 38,
+        "overlap": 7,
+        "persistent_flags": 3,
+        "raw_outside_runs": 37,
+        "raw_runs": 52,
+        "upgrades": 0
+      },
+      "any": {
+        "active": 14061,
+        "events": 9,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 300,
+        "notified": 5,
+        "opens": 352,
+        "outside_active": 13091,
+        "outside_opens": 343,
+        "overlap": 9,
+        "persistent_flags": 9,
+        "raw_outside_runs": 340,
+        "raw_runs": 352,
+        "upgrades": 32
+      },
+      "gap1": {
+        "active": 14061,
+        "events": 9,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 262,
+        "notified": 5,
+        "opens": 304,
+        "outside_active": 13091,
+        "outside_opens": 296,
+        "overlap": 9,
+        "persistent_flags": 9,
+        "raw_outside_runs": 340,
+        "raw_runs": 352,
+        "screen": "review",
+        "upgrades": 36
+      },
+      "gap10": {
+        "active": 14061,
+        "events": 9,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 197,
+        "notified": 5,
+        "opens": 220,
+        "outside_active": 13091,
+        "outside_opens": 214,
+        "overlap": 9,
+        "persistent_flags": 9,
+        "raw_outside_runs": 340,
+        "raw_runs": 352,
+        "screen": "review",
+        "upgrades": 46
+      },
+      "gap3": {
+        "active": 14061,
+        "events": 9,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 216,
+        "notified": 5,
+        "opens": 243,
+        "outside_active": 13091,
+        "outside_opens": 235,
+        "overlap": 9,
+        "persistent_flags": 9,
+        "raw_outside_runs": 340,
+        "raw_runs": 352,
+        "screen": "review",
+        "upgrades": 44
+      },
+      "gap5": {
+        "active": 14061,
+        "events": 9,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 212,
+        "notified": 5,
+        "opens": 236,
+        "outside_active": 13091,
+        "outside_opens": 230,
+        "overlap": 9,
+        "persistent_flags": 9,
+        "raw_outside_runs": 340,
+        "raw_runs": 352,
+        "screen": "review",
+        "upgrades": 45
+      },
+      "majority": {
+        "active": 9255,
+        "events": 9,
+        "later": 1,
+        "lost": 1,
+        "low_at_open": 0,
+        "notified": 7,
+        "opens": 174,
+        "outside_active": 8613,
+        "outside_opens": 145,
+        "overlap": 8,
+        "persistent_flags": 7,
+        "raw_outside_runs": 142,
+        "raw_runs": 174,
+        "upgrades": 0
+      },
+      "majority_grouped": {
+        "active": 9255,
+        "events": 9,
+        "later": 1,
+        "lost": 0,
+        "low_at_open": 0,
+        "notified": 7,
+        "opens": 126,
+        "outside_active": 8613,
+        "outside_opens": 108,
+        "overlap": 8,
+        "persistent_flags": 7,
+        "raw_outside_runs": 142,
+        "raw_runs": 174,
+        "upgrades": 0
+      },
+      "single": {
+        "active": 4806,
+        "events": 9,
+        "later": 3,
+        "lost": 0,
+        "low_at_open": 448,
+        "notified": 7,
+        "opens": 448,
+        "outside_active": 4478,
+        "outside_opens": 416,
+        "overlap": 8,
+        "persistent_flags": 35,
+        "raw_outside_runs": 415,
+        "raw_runs": 448,
+        "upgrades": 0
+      }
+    }
+  },
+  "excluded": {
+    "constant_fit": 17,
+    "duplicate_label_rows": 1,
+    "shewhart_unavailable": 6
+  },
+  "primary_gap": 3,
+  "protocol_sha256": "93e1baaa6f72c8d71382145b7ade8abaa54c379fa98ed4ae30bf1e5efd7f8b81",
+  "screen": {
+    "adaptive": "review",
+    "gap1": "review",
+    "gap10": "hold",
+    "gap3": "review",
+    "gap5": "hold"
+  },
+  "stress": {
+    "channels": {
+      "A-2": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "A-3": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "A-4": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "A-5": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 468,
+            "outside_opens": 467,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 468,
+            "outside_opens": 467,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 210,
+            "outside_opens": 209,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 3
+        }
+      },
+      "A-7": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 7,
+            "outside_opens": 7,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 7,
+            "outside_opens": 7,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 7,
+            "outside_opens": 7,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 2
+        }
+      },
+      "A-8": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "A-9": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "C-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "D-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 7,
+            "outside_opens": 5,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 7,
+            "outside_opens": 5,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 6,
+            "outside_opens": 4,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 2
+        }
+      },
+      "D-15": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "D-16": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "D-3": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 1
+        }
+      },
+      "D-5": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 2,
+            "outside_opens": 1,
+            "persistent_flags": 2
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 2,
+            "outside_opens": 1,
+            "persistent_flags": 2
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 2,
+            "outside_opens": 1,
+            "persistent_flags": 2
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "D-6": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-10": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-11": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-12": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-13": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-2": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-3": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 1
+        }
+      },
+      "E-4": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 1,
+            "outside_opens": 1,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 2
+        }
+      },
+      "E-5": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-6": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-7": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 10,
+            "outside_opens": 6,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 10,
+            "outside_opens": 6,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 10,
+            "outside_opens": 6,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 1
+        }
+      },
+      "E-8": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "E-9": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "F-2": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 80,
+            "outside_opens": 57,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 85,
+            "outside_opens": 59,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 78,
+            "outside_opens": 56,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 1,
+          "persistent": 20,
+          "validation_runs": 43
+        }
+      },
+      "F-4": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 6,
+            "outside_opens": 5,
+            "persistent_flags": 4
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 6,
+            "outside_opens": 5,
+            "persistent_flags": 4
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 6,
+            "outside_opens": 5,
+            "persistent_flags": 4
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 1
+        }
+      },
+      "F-5": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "F-7": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "F-8": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 6,
+            "outside_opens": 3,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 6,
+            "outside_opens": 3,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 6,
+            "outside_opens": 3,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 7
+        }
+      },
+      "G-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 9,
+            "outside_opens": 9,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 9,
+            "outside_opens": 9,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 3,
+            "outside_opens": 3,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 4
+        }
+      },
+      "G-4": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "G-7": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 3,
+            "opens": 45,
+            "outside_opens": 34,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 3,
+            "opens": 45,
+            "outside_opens": 34,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 3,
+            "opens": 45,
+            "outside_opens": 34,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 6
+        }
+      },
+      "M-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 28,
+          "validation_runs": 1
+        }
+      },
+      "M-3": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "M-4": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "M-5": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "P-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 38,
+            "outside_opens": 35,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 38,
+            "outside_opens": 35,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 37,
+            "outside_opens": 34,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 5
+        }
+      },
+      "P-11": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 32,
+            "outside_opens": 21,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 32,
+            "outside_opens": 21,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 22,
+            "outside_opens": 16,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 2
+        }
+      },
+      "P-15": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 25,
+            "outside_opens": 24,
+            "persistent_flags": 2
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 25,
+            "outside_opens": 24,
+            "persistent_flags": 2
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 13,
+            "outside_opens": 12,
+            "persistent_flags": 2
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "P-3": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 26,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 26,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 17,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 2
+        }
+      },
+      "P-7": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 19,
+            "outside_opens": 5,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 19,
+            "outside_opens": 5,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 19,
+            "outside_opens": 5,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 2
+        }
+      },
+      "T-1": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "T-12": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "T-13": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 1,
+            "opens": 1,
+            "outside_opens": 0,
+            "persistent_flags": 1
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 1
+        }
+      },
+      "T-2": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "T-3": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 2,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 2,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 2,
+            "opens": 2,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      },
+      "T-4": {
+        "methods": {
+          "adaptive": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "any": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          },
+          "gap3": {
+            "later": 0,
+            "lost": 0,
+            "notified": 0,
+            "opens": 0,
+            "outside_opens": 0,
+            "persistent_flags": 0
+          }
+        },
+        "settings": {
+          "gap": 0,
+          "persistent": 20,
+          "validation_runs": 0
+        }
+      }
+    },
+    "size": 50,
+    "summary": {
+      "adaptive": {
+        "active": 19686,
+        "events": 67,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 790,
+        "notified": 24,
+        "opens": 790,
+        "outside_active": 12910,
+        "outside_opens": 682,
+        "overlap": 25,
+        "persistent_flags": 15,
+        "raw_outside_runs": 682,
+        "raw_runs": 795,
+        "screen": "review",
+        "upgrades": 0
+      },
+      "any": {
+        "active": 19686,
+        "events": 67,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 795,
+        "notified": 24,
+        "opens": 795,
+        "outside_active": 12910,
+        "outside_opens": 684,
+        "overlap": 25,
+        "persistent_flags": 15,
+        "raw_outside_runs": 682,
+        "raw_runs": 795,
+        "upgrades": 0
+      },
+      "gap1": {
+        "active": 19686,
+        "events": 67,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 676,
+        "notified": 24,
+        "opens": 676,
+        "outside_active": 12910,
+        "outside_opens": 577,
+        "overlap": 25,
+        "persistent_flags": 15,
+        "raw_outside_runs": 682,
+        "raw_runs": 795,
+        "screen": "review",
+        "upgrades": 0
+      },
+      "gap10": {
+        "active": 19686,
+        "events": 67,
+        "later": 0,
+        "lost": 1,
+        "low_at_open": 290,
+        "notified": 23,
+        "opens": 290,
+        "outside_active": 12910,
+        "outside_opens": 217,
+        "overlap": 25,
+        "persistent_flags": 15,
+        "raw_outside_runs": 682,
+        "raw_runs": 795,
+        "screen": "hold",
+        "upgrades": 0
+      },
+      "gap3": {
+        "active": 19686,
+        "events": 67,
+        "later": 0,
+        "lost": 0,
+        "low_at_open": 491,
+        "notified": 24,
+        "opens": 491,
+        "outside_active": 12910,
+        "outside_opens": 398,
+        "overlap": 25,
+        "persistent_flags": 15,
+        "raw_outside_runs": 682,
+        "raw_runs": 795,
+        "screen": "review",
+        "upgrades": 0
+      },
+      "gap5": {
+        "active": 19686,
+        "events": 67,
+        "later": 0,
+        "lost": 1,
+        "low_at_open": 394,
+        "notified": 23,
+        "opens": 394,
+        "outside_active": 12910,
+        "outside_opens": 307,
+        "overlap": 25,
+        "persistent_flags": 15,
+        "raw_outside_runs": 682,
+        "raw_runs": 795,
+        "screen": "hold",
+        "upgrades": 0
+      }
+    }
+  }
+}
