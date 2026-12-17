@@ -1,0 +1,249 @@
+{
+  "scope": "Exploratory reuse of previously viewed, test-extrema-scaled data. Train scale and stability unknown.",
+  "catalog": 81,
+  "held": {
+    "constant_fit": 17,
+    "duplicate_label_rows": 1
+  },
+  "detectors": {
+    "shewhart": {
+      "events": 76,
+      "hits": 33,
+      "misses": 43,
+      "alarm_intervals": 986,
+      "false_alarm_intervals": 853,
+      "marked_points": 27530,
+      "hit_points": 7139,
+      "labelled_observed_points": 45452,
+      "telemanom_first_match_hits": 33,
+      "telemanom_first_match_misses": 43,
+      "channels": 57,
+      "event_recall": 0.4342105263157895,
+      "point_precision": 0.2593171086087904,
+      "point_recall": 0.15706679574056148
+    },
+    "ewma": {
+      "events": 42,
+      "hits": 32,
+      "misses": 10,
+      "alarm_intervals": 1028,
+      "false_alarm_intervals": 921,
+      "marked_points": 20043,
+      "hit_points": 1833,
+      "labelled_observed_points": 14982,
+      "telemanom_first_match_hits": 32,
+      "telemanom_first_match_misses": 10,
+      "channels": 31,
+      "event_recall": 0.7619047619047619,
+      "point_precision": 0.09145337524322707,
+      "point_recall": 0.1223468161794153
+    },
+    "cusum": {
+      "events": 9,
+      "hits": 8,
+      "misses": 1,
+      "alarm_intervals": 196,
+      "false_alarm_intervals": 186,
+      "marked_points": 13802,
+      "hit_points": 967,
+      "labelled_observed_points": 1176,
+      "telemanom_first_match_hits": 7,
+      "telemanom_first_match_misses": 2,
+      "channels": 7,
+      "event_recall": 0.8888888888888888,
+      "point_precision": 0.07006230981017243,
+      "point_recall": 0.8222789115646258
+    }
+  },
+  "common": {
+    "channels": 7,
+    "ids": [
+      "F-1",
+      "M-7",
+      "P-10",
+      "P-14",
+      "S-1",
+      "T-8",
+      "T-9"
+    ],
+    "methods": {
+      "shewhart": {
+        "events": 9,
+        "hits": 8,
+        "misses": 1,
+        "alarm_intervals": 191,
+        "false_alarm_intervals": 171,
+        "marked_points": 7844,
+        "hit_points": 363,
+        "labelled_observed_points": 1176,
+        "telemanom_first_match_hits": 8,
+        "telemanom_first_match_misses": 1,
+        "channels": 7,
+        "event_recall": 0.8888888888888888,
+        "point_precision": 0.04627740948495666,
+        "point_recall": 0.3086734693877551
+      },
+      "ewma": {
+        "events": 9,
+        "hits": 8,
+        "misses": 1,
+        "alarm_intervals": 214,
+        "false_alarm_intervals": 181,
+        "marked_points": 9362,
+        "hit_points": 630,
+        "labelled_observed_points": 1176,
+        "telemanom_first_match_hits": 8,
+        "telemanom_first_match_misses": 1,
+        "channels": 7,
+        "event_recall": 0.8888888888888888,
+        "point_precision": 0.06729331339457381,
+        "point_recall": 0.5357142857142857
+      },
+      "cusum": {
+        "events": 9,
+        "hits": 8,
+        "misses": 1,
+        "alarm_intervals": 196,
+        "false_alarm_intervals": 186,
+        "marked_points": 13802,
+        "hit_points": 967,
+        "labelled_observed_points": 1176,
+        "telemanom_first_match_hits": 7,
+        "telemanom_first_match_misses": 2,
+        "channels": 7,
+        "event_recall": 0.8888888888888888,
+        "point_precision": 0.07006230981017243,
+        "point_recall": 0.8222789115646258
+      }
+    }
+  },
+  "with_original": {
+    "channels": 1,
+    "ids": [
+      "S-1"
+    ],
+    "methods": {
+      "original": {
+        "events": 1,
+        "hits": 0,
+        "misses": 1,
+        "alarm_intervals": 0,
+        "false_alarm_intervals": 0,
+        "marked_points": 0,
+        "hit_points": 0,
+        "labelled_observed_points": 448,
+        "telemanom_first_match_hits": 0,
+        "telemanom_first_match_misses": 1,
+        "channels": 1,
+        "event_recall": 0.0,
+        "point_precision": null,
+        "point_recall": 0.0
+      },
+      "shewhart": {
+        "events": 1,
+        "hits": 0,
+        "misses": 1,
+        "alarm_intervals": 0,
+        "false_alarm_intervals": 0,
+        "marked_points": 0,
+        "hit_points": 0,
+        "labelled_observed_points": 448,
+        "telemanom_first_match_hits": 0,
+        "telemanom_first_match_misses": 1,
+        "channels": 1,
+        "event_recall": 0.0,
+        "point_precision": null,
+        "point_recall": 0.0
+      },
+      "ewma": {
+        "events": 1,
+        "hits": 1,
+        "misses": 0,
+        "alarm_intervals": 17,
+        "false_alarm_intervals": 4,
+        "marked_points": 219,
+        "hit_points": 214,
+        "labelled_observed_points": 448,
+        "telemanom_first_match_hits": 1,
+        "telemanom_first_match_misses": 0,
+        "channels": 1,
+        "event_recall": 1.0,
+        "point_precision": 0.9771689497716894,
+        "point_recall": 0.47767857142857145
+      },
+      "cusum": {
+        "events": 1,
+        "hits": 1,
+        "misses": 0,
+        "alarm_intervals": 113,
+        "false_alarm_intervals": 112,
+        "marked_points": 1119,
+        "hit_points": 401,
+        "labelled_observed_points": 448,
+        "telemanom_first_match_hits": 1,
+        "telemanom_first_match_misses": 0,
+        "channels": 1,
+        "event_recall": 1.0,
+        "point_precision": 0.3583556747095621,
+        "point_recall": 0.8950892857142857
+      }
+    }
+  },
+  "budget": {
+    "channels": 63,
+    "methods": {
+      "periodic": {
+        "hits": 82,
+        "hit_points": 2504,
+        "both": 82,
+        "gained": 0,
+        "lost": 0,
+        "neither": 0,
+        "event_recall": 1.0,
+        "inspection_precision": 0.12614609571788413
+      },
+      "shewhart": {
+        "hits": 60,
+        "hit_points": 4663,
+        "both": 60,
+        "gained": 0,
+        "lost": 22,
+        "neither": 0,
+        "split_tie_channels": 48,
+        "event_recall": 0.7317073170731707,
+        "inspection_precision": 0.234911838790932
+      },
+      "ewma": {
+        "hits": 64,
+        "hit_points": 5753,
+        "both": 64,
+        "gained": 0,
+        "lost": 18,
+        "neither": 0,
+        "split_tie_channels": 3,
+        "event_recall": 0.7804878048780488,
+        "inspection_precision": 0.289823677581864
+      },
+      "cusum": {
+        "hits": 53,
+        "hit_points": 6501,
+        "both": 53,
+        "gained": 0,
+        "lost": 29,
+        "neither": 0,
+        "split_tie_channels": 4,
+        "event_recall": 0.6463414634146342,
+        "inspection_precision": 0.32750629722921915
+      }
+    },
+    "events": 82,
+    "k": 19850,
+    "observed": 396499,
+    "labelled_observed_points": 50085
+  },
+  "lock_sha256": "ac4d7ecf629d85ac943a933f5c122fe260fbe9e25a0d2bafc15386998f3b1cba",
+  "evaluator_sha256": "e3a65c8969e5e23582940597143009b1b9e7c35d30aaf70149120e327068ccf0",
+  "original_freeze_sha256": "e2fe67acdb5b5ae7ae88ff1c6fe1092c69dfeeaff98b1657ef1619470197d317",
+  "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
+  "channel_table_sha256": "bac0f8822e9f85c5899ac61adb7d5db1de9b8d9a60ad59cd2688dae37980d482"
+}
