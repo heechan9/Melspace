@@ -51,18 +51,19 @@ def rankings(pool, reverse_ids=False, latest=False):
 
 
 def measure(selected, labels):
-    matches = Counter()
+    """One start can identify several events. Count the start itself only once."""
+    events, hit_starts = set(), set()
     for t in selected:
         for i, (a, b) in enumerate(labels[t.channel], 1):
             if a <= t.start <= b:
-                matches[t.channel, i] += 1
-                break
+                events.add((t.channel, i))
+                hit_starts.add((t.channel, t.start))
     counts = Counter(t.channel for t in selected)
     return {
-        "events": len(matches), "hit_starts": sum(matches.values()),
+        "events": len(events), "hit_starts": len(hit_starts),
         "channels": len(counts), "active": sum(t.active for t in selected),
         "per_channel": dict(sorted(counts.items()))
-    }, set(matches)
+    }, events
 
 
 def compare(pool, labels, percent, **ties):

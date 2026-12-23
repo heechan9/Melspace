@@ -2,7 +2,7 @@ import unittest
 from random import Random
 
 from notification import replay
-from review_allocation import Ticket, compare, grouped, measure, prepare, rankings
+from review_allocation import Ticket, compare, digest, grouped, measure, prepare, rankings
 
 
 class AllocationTest(unittest.TestCase):
@@ -46,11 +46,61 @@ class AllocationTest(unittest.TestCase):
 
     def test_bad_candidates(self):
         t = Ticket("A", 0, 1)
-        for pool, p in [([], 20), ([t, t], 20), ([t], 0), ([t], True), ([t], 101)]:
+        for pool, p in [([], 20), ([t, t], 20), ([t], -20), ([t], 0), ([t], True), ([t], 101)]:
             with self.assertRaises(ValueError):
                 compare(pool, {"A": []}, p)
 
-    def test_duplicate_records_and_changed_input(self):
-        for fields in [[{"id": "A", "labels": []}] * 2, [{"id": "A", "labels": []}]]:
-            with self.assertRaises(ValueError):
-                prepare({"channels": {"A": {}}}, fields, {"labels_sha256": "bad"})
+    def test_one_start_matches_each_overlapping_event(self):
+        intervals = [(10, 20), (15, 25)]
+        for labels in (intervals, intervals[::-1]):
+            result, events = measure([Ticket("A", 17, 1)], {"A": labels})
+            self.assertEqual(events, {("A", 1), ("A", 2)})
+            self.assertEqual((result["events"], result["hit_starts"]), (2, 1))
+
+    def test_shared_endpoint_and_repeated_matches(self):
+        tickets = [Ticket("A", t, 1) for t in (2, 7, 12, 19)]
+        result, _ = measure(tickets, {"A": [(2, 7), (7, 12)]})
+        self.assertEqual((result["events"], result["hit_starts"]), (2, 3))
+
+    def test_overlap_loss_changes_screen(self):
+        # The second A ticket is replaced with B. Its second event must not disappear silently.
+        pool = [Ticket("A", 0, 3), Ticket("A", 10, 2), Ticket("B", 0, 1)]
+        row = compare(pool, {"A": [(0, 10), (10, 15)], "B": [(0, 1)]}, 50)
+        self.assertEqual((row["gained"], row["lost"], row["screen"]),
+                         (["B#1"], ["A#2"], "hold"))
+
+
+class InputTest(unittest.TestCase):
+    def setUp(self):
+        self.records = [{"id": "A", "labels": [[1, 2]]}]
+        method = {"alarms": [[1, 1]], "score": {"events": 1}}
+        self.temporal = {
+            "common": {"ids": []},
+            "channels": {"A": {"observed": 4, "test_n": 4, "methods": {"shewhart": method}}},
+        }
+        self.plan = {
+            "labels_sha256": digest({"A": [[1, 2]]}),
+            "temporal_sha256": digest(self.temporal),
+            "cohorts": {"common": 0, "stress": 1, "distinct": 0},
+            "distinct_excludes": [], "gap": 3,
+        }
+
+    def test_valid_inputs_in_both_formats(self):
+        expected = prepare(self.temporal, self.records, self.plan)
+        self.assertEqual(expected[1]["A"], [Ticket("A", 1, 1)])
+        records = {"channels": [{"channel": "A", "labels": [[1, 2]]}]}
+        self.assertEqual(prepare(self.temporal, records, self.plan), expected)
+
+    def test_duplicate_with_matching_hashes(self):
+        with self.assertRaises(ValueError):
+            prepare(self.temporal, self.records * 2, self.plan)
+
+    def test_only_labels_changed(self):
+        self.records[0]["labels"][0][1] = 3
+        with self.assertRaises(ValueError):
+            prepare(self.temporal, self.records, self.plan)
+
+    def test_only_temporal_changed(self):
+        self.temporal["channels"]["A"]["methods"]["shewhart"]["alarms"] = [[1, 2]]
+        with self.assertRaises(ValueError):
+            prepare(self.temporal, self.records, self.plan)

@@ -21,7 +21,7 @@
 1. 공통 집단은 세 탐지기 중 하나 이상, 단일값 집단은 Shewhart의 경보를 씁니다. 같은 채널에서 경보가 꺼진 공백이 3시점 이하이면 한 건으로 묶습니다. 첫 경보는 그대로 남깁니다.
 2. 경보가 켜졌던 시점 수를 셉니다. 중복 시점은 한 번, 공백은 0번입니다. 긴 순으로 정렬하고 동점이면 채널 ID 문자순, 같은 채널이면 이른 시작 순으로 고릅니다.
 3. 순환 방식은 각 채널의 첫 순위를 모아 위 기준으로 정렬하고, 다음 순위끼리 같은 방식으로 이어 갑니다. 두 방식 모두 같은 후보에서 같은 개수만 고릅니다. 점검 비율을 곱한 뒤 올림합니다.
-4. 선택 후에만 라벨을 대조합니다. 알림 시작이 양 끝을 포함한 이상 구간 안에 있어야 그 사건을 확인했다고 셉니다. 사건 집합이 기존 사건을 모두 포함하고 하나 이상 추가해야 해당 조건을 후속 검토 후보로 둡니다.
+4. 선택 후에만 라벨을 대조합니다. 알림 시작이 양 끝을 포함한 이상 구간 안에 있어야 그 사건을 확인했다고 셉니다. 한 알림이 두 구간에 속하면 사건은 2건, 적중한 알림은 1건입니다. 같은 사건에 여러 알림이 있어도 사건은 한 번만 셉니다. 사건 집합이 기존 사건을 모두 포함하고 하나 이상 추가해야 해당 조건을 후속 검토 후보로 둡니다.
 
 ## 조건을 바꾸면
 
@@ -43,14 +43,25 @@
 
 ## 재현
 
-Python 3.11 이상에서 [기존 ZIP과 의존성](README.md#실행)을 준비합니다. 새 출력 경로를 사용합니다.
+이번 비교는 저장해 둔 경보 구간과 라벨만 읽었습니다. 원본 ZIP에서 입력을 다시 만드는 과정은 생략했습니다. 아래 명령은 저장소 루트에서 실행하며 Python 3.11 이상과 [기존 의존성](README.md#실행)이 필요합니다. 출력은 새 경로를 사용합니다.
+
+### 1. 저장된 입력이 없을 때만 두 파일 만들기
+
+[공개 ZIP](README.md#실행)에서 시작하면 evaluate.py가 고정 기준을 재계산하고 temporal.py가 학습 계획과 고정 기준을 재계산합니다. 각각 기존 고정값과 대조합니다. 입력 파일이 이미 있으면 바로 2단계로 갑니다.
+
+```sh
+python research/channels/evaluate.py run telemetry.zip --freeze results/channels/freeze.json --out results/local-fixed
+python research/channels/temporal.py telemetry.zip --out results/local-temporal
+```
+
+### 2. 저장한 JSON 두 개로 점검 순서만 비교하기
+
+이 단계는 재학습하지 않습니다. temporal.json 전체와 채널 ID별 라벨을 정규화한 뒤 [계획 파일](review_plan.json)의 SHA-256과 대조합니다. 첫 평가의 metrics.json에서는 채널 ID와 라벨만 사용합니다. 채널 ID가 중복되거나 대상 집합 또는 검사한 내용이 달라지면 중단합니다. 계획 파일 자체는 [사전 기록한 버전](https://github.com/heechan9/Melspace/commit/8c8ca559facb237357ea09feb6137f0d1491b5d6)을 사용하세요.
 
 ```sh
 python -m unittest discover -s research/channels
-python research/channels/evaluate.py run telemetry.zip --freeze results/channels/freeze.json --out results/local-fixed
-python research/channels/temporal.py telemetry.zip --out results/local-temporal
 python research/channels/review_allocation.py results/local-temporal/temporal.json results/local-fixed/metrics.json --out results/local-allocation.json
 python -c "from pathlib import Path; assert Path('results/local-allocation.json').read_bytes() == Path('results/channels/review_allocation.json').read_bytes()"
 ```
 
-이번 실행은 앞서 저장한 탐지 구간과 채널별 라벨을 읽었습니다. 원본 ZIP부터 다시 학습하지 않았습니다. 입력은 정규화한 JSON의 SHA-256으로 대조하며, 채널 ID가 중복되거나 입력이 바뀌면 중단합니다. 공개 결과에는 시점별 센서 기록과 개별 알림 좌표를 넣지 않았습니다.
+공개 결과에는 시점별 센서 기록과 개별 알림 좌표를 넣지 않았습니다. 고정 자료에서 같은 채널의 라벨끼리 겹치는 쌍은 없었습니다. 겹침 처리 보완 전후의 결과 파일은 동일합니다.
