@@ -1,4 +1,20 @@
 {
+  "evidence": {
+    "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
+    "labels_sha256": "eca7a421f6da469994d72921872524ea5727f2fe4bbdc2a115d5bbbd942d65bf",
+    "plan_sha256": "9ba64eb3cd1d0eaa4015d005fc4d2723ec79f2608a371b198f9ec43a3970df29",
+    "protocol_commit": "e5dfb96efa24dc7a72972884ab7cee93afaceaef",
+    "source_sha256_lf": {
+      "evidence": "0234ecbfe62b3b577b9de2c2b806f6b52df444e16297446c727c0d0548183c04",
+      "fusion": "0c5079010dfbff4a6230fbbee0aff7244d432fdbe58e1404394f735c5fafc888",
+      "rechecks": "5321f489acd4d586fc327523e611626c4797625eac2acfa1246cc4d7ccf6064d",
+      "review_allocation": "0544afa82561ea38468ce1f746c50d829a66fb531109bdb84c60696eb8a6ec6f"
+    },
+    "temporal_sha256": "ec7e7f9e95d4729b93783a6e2017f97fd03955cfb854128c9b16b2e89651c3de"
+  },
+  "mask": "every 100th observation after detection",
+  "period": 20,
+  "scope": "all candidates",
   "single": {
     "observed": {
       "added": [
