@@ -25,3 +25,12 @@ class FusionTests(unittest.TestCase):
         for a in ([], [t, t]):
             with self.assertRaises(ValueError):
                 fixed(a, [t], {}, 1)
+
+    def test_exact_budget(self):
+        items = [Ticket("A", i, 1) for i in range(105)]
+        result = fixed(items, list(reversed(items)), {"A": [(98, 98), (99, 104)]})
+        for side in ("before", "after"):
+            self.assertEqual(result[side]["reviewed"], 99)
+            self.assertEqual(result[side]["events"], 1)
+        with self.assertRaises(ValueError):
+            fixed(items[:98], items, {"A": []})
