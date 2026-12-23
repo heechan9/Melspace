@@ -1,6 +1,6 @@
 # 범위 · 개발 순서 · 첫 과제
 
-> 아래 내용은 최초 기획 당시의 계획입니다. 이후 수행한 독립 탐색은 [A-1 train 파일럿](../research/pilot/README.md)에 기록했습니다.
+> 아래 내용은 최초 기획 당시의 계획입니다. 이후 [A-1 학습 파일럿](../research/pilot/README.md)과 [81개 채널 화면 및 고정 관리도 평가](../research/channels/README.md)를 구현·실행했습니다.
 > [README로 돌아가기](../README.md)
 
 ## 0. 범위 (무엇을 하려는가)

@@ -1,6 +1,6 @@
 # MelSpace — 기획 메모 (2026-10-13)
 
-> 아래 내용은 최초 기획 당시의 계획입니다. 이후 수행한 독립 탐색은 [A-1 train 파일럿](../research/pilot/README.md)에 기록했습니다.
+> 아래 내용은 최초 기획 당시의 계획입니다. 이후 [A-1 학습 파일럿](../research/pilot/README.md)과 [81개 채널 화면 및 고정 관리도 평가](../research/channels/README.md)를 구현·실행했습니다.
 
 ## 1. 확인 근거와 접근 상태
 

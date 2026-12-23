@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "cohort": "All distinct chan_id values in the Kaggle labeled_anomalies.csv, sorted lexicographically; duplicate label rows are held. No channel selection by test outcomes.",
+  "archive_layout": "data/data/{train,test}/{chan_id}.npy; column 0; zero-based independent test index",
+  "split": "fit = train[:len(train)//2]; gap = next one sample; validation = remainder",
+  "detector": "Individual-value chart. Fit mean +/- 3 * mean(abs(diff(fit))) / 1.128; no tuning. Strictly outside is an alarm. Hold on fewer than 10 fit values, nonfinite or constant fit, unresolved limits, or any fit alarm.",
+  "missing": "Nonfinite test values are unknown and break alarms. Point metrics use only finite observations; event recall counts all labels on an evaluable channel. All-unknown test is held.",
+  "matching": "Inclusive intervals. Count each hit label once, false alarms per unpaired predicted interval, delay from label start to earliest marked index. Also report first overlapping label in original CSV order per alarm.",
+  "controls": "never alarm, all observed points alarm",
+  "scope": "Descriptive, offline, scaled public telemetry. Test uses test extrema; train scale equivalence is unknown. No threshold or cohort changes after seeing test."
+}
