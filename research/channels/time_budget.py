@@ -1,4 +1,5 @@
 """Sensitivity only. Model seconds are assumptions, not human measurements."""
+from evidence import evidence
 from fusion import cli, combine, paired
 from review_allocation import rankings
 
@@ -9,7 +10,7 @@ def prefix(queue, budget, overhead):
     left = budget
     chosen = []
     for t in queue:
-        if t.active < 1:
+        if type(t.active) is not int or t.active < 1:
             raise ValueError("Invalid ticket")
         cost = overhead + t.active
         if cost > left:
@@ -34,7 +35,8 @@ def run(rows, old, labels):
             "simulated_seconds": limit, "unused": spare,
             "order": paired(chosen["longest"], chosen["rounds"], labels),
             "fusion": paired(chosen["rounds"], chosen["union"], labels)}
-    return out
+    return {"evidence": evidence("time_budget"), "events": sum(len(labels[c]) for c in rows),
+            "seconds_per_active": 1, "by_overhead": out}
 
 
 if __name__ == "__main__":

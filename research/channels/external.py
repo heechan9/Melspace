@@ -1,4 +1,5 @@
 """NAB transfer of the fixed point-selection protocol. No NAB scoring claim."""
+from evidence import evidence
 import argparse
 from bisect import bisect_left, bisect_right
 import csv
@@ -76,7 +77,8 @@ def run(root):
         fn = original_order if held else split
         cut, spans, excluded[key] = fn(times, pairs)
         (auxiliary if held else cases).append((key, values[:cut], values[cut:], spans))
-    return {"primary": evaluate_cases(cases), "supplemental": evaluate_cases(auxiliary),
+    return {"evidence": evidence("external"), "files_sha256": FILES,
+            "windows_sha256": WINDOWS, "primary": evaluate_cases(cases), "supplemental": evaluate_cases(auxiliary),
             "revision": REV, "excluded_original_windows": excluded}
 
 
