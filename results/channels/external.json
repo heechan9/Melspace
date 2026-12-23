@@ -1,0 +1,150 @@
+{
+  "evidence": {
+    "amendment_commit": "54040c4b00993a181601fedc701efb117887989b",
+    "protocol_commit": "e5dfb96efa24dc7a72972884ab7cee93afaceaef",
+    "source_sha256_lf": {
+      "evaluate": "548d8051865811aa5e04f36a0650680143a9250dfea1131519558a976f328568",
+      "evidence": "0234ecbfe62b3b577b9de2c2b806f6b52df444e16297446c727c0d0548183c04",
+      "external": "a4522c3c36a9d7ca4a463a48c8ffcc4fc23bd0258f46d0fc17c5c7690413b34e",
+      "fusion": "0c5079010dfbff4a6230fbbee0aff7244d432fdbe58e1404394f735c5fafc888",
+      "point_models": "f02f5fc3b8f3d63f2712d6029869e5e8451180c1ca556cea3735e658d054702b",
+      "review_allocation": "0544afa82561ea38468ce1f746c50d829a66fb531109bdb84c60696eb8a6ec6f"
+    }
+  },
+  "excluded_original_windows": {
+    "ambient_temperature_system_failure": [],
+    "cpu_utilization_asg_misconfiguration": [],
+    "machine_temperature_system_failure": [
+      {
+        "index": 1,
+        "reason": "outside_test"
+      },
+      {
+        "index": 2,
+        "reason": "outside_test"
+      }
+    ]
+  },
+  "files_sha256": {
+    "ambient_temperature_system_failure": "230b68ccca20f59d562afd5d24ad52939c9b784386bed0054018358bf9120581",
+    "cpu_utilization_asg_misconfiguration": "58ba65dc0737cfbac11b51514476d50c438d44011232144bb8d93f392df58f9f",
+    "machine_temperature_system_failure": "92bf5b87fc7f9bba8ca0b7ec63ccaac8cb4a1371a258e8c29a10ae9c018d82a4"
+  },
+  "nonincreasing_indices_zero_based": {
+    "ambient_temperature_system_failure": [],
+    "cpu_utilization_asg_misconfiguration": [],
+    "machine_temperature_system_failure": [
+      10149
+    ]
+  },
+  "primary": {
+    "budget": 761,
+    "channels": {
+      "ambient_temperature_system_failure": {
+        "budget": 219,
+        "deviation": [
+          1,
+          2
+        ],
+        "events": 2,
+        "fit": 2906,
+        "forest": [
+          1,
+          2
+        ],
+        "periodic": [
+          1,
+          2
+        ],
+        "test": 4361
+      },
+      "cpu_utilization_asg_misconfiguration": {
+        "budget": 542,
+        "deviation": [
+          1
+        ],
+        "events": 1,
+        "fit": 7220,
+        "forest": [
+          1
+        ],
+        "periodic": [
+          1
+        ],
+        "test": 10830
+      }
+    },
+    "events": 3,
+    "forest_vs_deviation": {
+      "added": [],
+      "lost": []
+    },
+    "found": {
+      "deviation": 3,
+      "forest": 3,
+      "periodic": 3
+    },
+    "hit_points": {
+      "deviation": 203,
+      "forest": 184,
+      "periodic": 112
+    },
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  },
+  "retained_original_windows": {
+    "ambient_temperature_system_failure": [
+      1,
+      2
+    ],
+    "cpu_utilization_asg_misconfiguration": [
+      1
+    ],
+    "machine_temperature_system_failure": [
+      3,
+      4
+    ]
+  },
+  "revision": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+  "supplemental": {
+    "budget": 681,
+    "channels": {
+      "machine_temperature_system_failure": {
+        "budget": 681,
+        "deviation": [
+          3,
+          4
+        ],
+        "events": 2,
+        "fit": 9078,
+        "forest": [
+          3,
+          4
+        ],
+        "periodic": [
+          3,
+          4
+        ],
+        "test": 13617
+      }
+    },
+    "events": 2,
+    "forest_vs_deviation": {
+      "added": [],
+      "lost": []
+    },
+    "found": {
+      "deviation": 2,
+      "forest": 2,
+      "periodic": 2
+    },
+    "hit_points": {
+      "deviation": 541,
+      "forest": 499,
+      "periodic": 56
+    },
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  },
+  "windows_sha256": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1"
+}
