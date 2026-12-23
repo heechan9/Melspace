@@ -1,0 +1,46 @@
+<section id="lab" class="wrap" aria-labelledby="lab-title">
+  <p class="section-label">REVIEW LAB　/　50 CHANNELS</p>
+  <h2 id="lab-title">경보를 더하면 더 많이 찾을까요?</h2>
+  <p>단일값 경보를 쓰는 50개 채널 중 24개에 이동평균 경보를 더했어요. 경보를 합치면 묶은 알림이 491건에서 580건으로 늘어요. 기존 기록을 한 건씩 다시 보면서 전체 67개 사건 중 몇 개를 확인하는지 비교해 보세요.</p>
+  <p id="lab-loading" role="status">저장된 경보와 계산 결과를 대조하는 중입니다.</p>
+  <div hidden id="lab-live">
+    <div class="lab-toolbar">
+      <label>비교 기준 <select id="lab-mode"><option value="count">99건씩 점검</option><option value="30">가상 시간 · 기본 30초</option><option value="10">가상 시간 · 기본 10초</option><option value="60">가상 시간 · 기본 60초</option></select></label>
+      <button id="lab-final">최종 결과</button>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-pane">
+        <h3 id="lab-caption">점검 순서에 따른 사건 수</h3>
+        <div id="lab-bars"></div>
+        <div class="lab-toolbar">
+          <button id="lab-start">처음부터 재생</button>
+          <input type="range" min="0" max="99" value="99" id="lab-position" aria-label="점검 진도">
+          <output id="lab-progress" for="lab-position"></output>
+        </div>
+        <p id="lab-rule"></p>
+      </div>
+      <div class="lab-pane">
+        <h3>순환 방식에서 결합으로 바꾸면</h3>
+        <strong id="lab-total"></strong>
+        <p id="lab-added"></p><p id="lab-lost"></p>
+        <p>같은 채널에서 시작점이 이상 구간 안에 들어간 사건만 세요. # 뒤 숫자는 파일에 적힌 구간 번호예요.</p>
+      </div>
+    </div>
+    <details class="lab-pane"><summary>알림 한 건씩 보고 직접 시간 재기</summary>
+      <p>목록을 고르고 시작하세요. 세로선은 알림 시작, 밝은 칸은 경보가 켜진 시점이에요. 시작 전 최대 10칸과 시작부터 최대 50칸만 보입니다. 판단 후 구간과 겹쳤는지 볼 수 있어요.</p>
+      <div class="lab-toolbar"><select id="lab-list" aria-label="연습 순서"><option value="1">채널 순환</option><option value="2">결합 후 순환</option><option value="0">길이순</option></select>
+        <button id="lab-next">점검 시작</button><button id="lab-done" disabled>확인</button><button id="lab-hold" disabled>보류</button><button id="lab-reset">초기화</button>
+      </div>
+      <p id="lab-ticket" role="status"></p><div id="lab-strip" aria-hidden="true"></div>
+      <p id="lab-log"></p><p>브라우저에서 직접 잰 연습 시간입니다. 자동 집계와 별개이며, 새로고침하면 사라져요. 다른 탭으로 이동하면 진행 중인 한 건의 측정을 취소해요.</p>
+    </details>
+    <details class="lab-pane"><summary>지속 경보와 결측 실험</summary><p id="lab-repeat"></p>
+    <p>결측 실험은 경보 판정 후 100번째마다 한 칸씩 가려서 상태를 초기화했어요. 결측 전후에 새 기록이 생길 수 있어요. 무작위 결측이나 긴 통신 중단은 검증하지 않았어요.</p></details>
+    <details class="lab-pane"><summary>별도 실험 · 관측 시점 5%를 고르면?</summary>
+    <p>알림 건수와 별도로 채널마다 관측 시점의 5%를 올림해 골랐어요. 표는 확인한 사건 수와 사건 안에 들어간 시점 수를 보여 줍니다.</p>
+    <div id="lab-models"></div>
+    <p>외부 NAB 자료는 3개 파일 중 2개로 비교했어요. 시각이 역전된 기계 온도 파일은 원래 행 순서로 따로 살펴봤어요. 긴 구간은 일정 간격으로 골라도 걸리기 쉬워요. 표본이 적어 방법의 우열을 정하기 어렵습니다.</p>
+    </details>
+    <p>과거 자료의 사후 비교입니다. 실시간 감지 성능과 실제 점검 시간은 아직 확인하지 못했어요. <a href="https://github.com/heechan9/Melspace/pull/18" target="_blank" rel="noreferrer">코드와 검증 기록 ↗</a></p>
+  </div>
+</section>
