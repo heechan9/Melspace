@@ -1,0 +1,820 @@
+{
+  "budget": 16220,
+  "channels": {
+    "A-2": {
+      "budget": 396,
+      "deviation": [],
+      "events": 1,
+      "fit": 1324,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 7914
+    },
+    "A-3": {
+      "budget": 411,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1368,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8205
+    },
+    "A-4": {
+      "budget": 404,
+      "deviation": [],
+      "events": 1,
+      "fit": 1345,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8080
+    },
+    "A-5": {
+      "budget": 235,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 352,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 4693
+    },
+    "A-7": {
+      "budget": 432,
+      "deviation": [],
+      "events": 1,
+      "fit": 1439,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8631
+    },
+    "A-8": {
+      "budget": 419,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 381,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8375
+    },
+    "A-9": {
+      "budget": 422,
+      "deviation": [],
+      "events": 1,
+      "fit": 381,
+      "forest": [],
+      "periodic": [
+        1
+      ],
+      "test": 8434
+    },
+    "C-1": {
+      "budget": 114,
+      "deviation": [
+        1
+      ],
+      "events": 2,
+      "fit": 1079,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 2264
+    },
+    "D-1": {
+      "budget": 426,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1424,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8509
+    },
+    "D-15": {
+      "budget": 108,
+      "deviation": [],
+      "events": 1,
+      "fit": 1037,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2158
+    },
+    "D-16": {
+      "budget": 110,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 725,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2191
+    },
+    "D-3": {
+      "budget": 432,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1440,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8640
+    },
+    "D-5": {
+      "budget": 382,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1280,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 7628
+    },
+    "D-6": {
+      "budget": 395,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1297,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 7884
+    },
+    "E-1": {
+      "budget": 426,
+      "deviation": [],
+      "events": 2,
+      "fit": 1440,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 8516
+    },
+    "E-10": {
+      "budget": 426,
+      "deviation": [],
+      "events": 2,
+      "fit": 1440,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 8505
+    },
+    "E-11": {
+      "budget": 426,
+      "deviation": [
+        2
+      ],
+      "events": 2,
+      "fit": 1440,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 8514
+    },
+    "E-12": {
+      "budget": 426,
+      "deviation": [],
+      "events": 2,
+      "fit": 1440,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 8512
+    },
+    "E-13": {
+      "budget": 432,
+      "deviation": [
+        1,
+        3
+      ],
+      "events": 3,
+      "fit": 1440,
+      "forest": [
+        1,
+        2,
+        3
+      ],
+      "periodic": [
+        1,
+        2,
+        3
+      ],
+      "test": 8640
+    },
+    "E-2": {
+      "budget": 427,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1440,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8532
+    },
+    "E-3": {
+      "budget": 416,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1440,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8307
+    },
+    "E-4": {
+      "budget": 418,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1440,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8354
+    },
+    "E-5": {
+      "budget": 415,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1440,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8294
+    },
+    "E-6": {
+      "budget": 415,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1440,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8300
+    },
+    "E-7": {
+      "budget": 416,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1384,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8310
+    },
+    "E-8": {
+      "budget": 427,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1440,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8532
+    },
+    "E-9": {
+      "budget": 416,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1440,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8302
+    },
+    "F-2": {
+      "budget": 432,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1430,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8626
+    },
+    "F-4": {
+      "budget": 172,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1122,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 3422
+    },
+    "F-5": {
+      "budget": 197,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1299,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 3922
+    },
+    "F-7": {
+      "budget": 253,
+      "deviation": [
+        1,
+        2,
+        3
+      ],
+      "events": 3,
+      "fit": 1255,
+      "forest": [
+        1,
+        2,
+        3
+      ],
+      "periodic": [
+        1,
+        2,
+        3
+      ],
+      "test": 5054
+    },
+    "F-8": {
+      "budget": 125,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1671,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2487
+    },
+    "G-1": {
+      "budget": 424,
+      "deviation": [],
+      "events": 1,
+      "fit": 1410,
+      "forest": [],
+      "periodic": [
+        1
+      ],
+      "test": 8469
+    },
+    "G-4": {
+      "budget": 382,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1275,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 7632
+    },
+    "G-7": {
+      "budget": 402,
+      "deviation": [
+        1,
+        2,
+        3
+      ],
+      "events": 3,
+      "fit": 1223,
+      "forest": [
+        1,
+        2,
+        3
+      ],
+      "periodic": [
+        1,
+        2,
+        3
+      ],
+      "test": 8029
+    },
+    "M-1": {
+      "budget": 114,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1104,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2277
+    },
+    "M-3": {
+      "budget": 107,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1018,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2127
+    },
+    "M-4": {
+      "budget": 102,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1038,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2038
+    },
+    "M-5": {
+      "budget": 116,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1016,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2303
+    },
+    "P-1": {
+      "budget": 426,
+      "deviation": [
+        1,
+        2,
+        3
+      ],
+      "events": 3,
+      "fit": 1436,
+      "forest": [
+        1,
+        2,
+        3
+      ],
+      "periodic": [
+        1,
+        2,
+        3
+      ],
+      "test": 8505
+    },
+    "P-11": {
+      "budget": 177,
+      "deviation": [
+        1,
+        2
+      ],
+      "events": 2,
+      "fit": 1984,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 3535
+    },
+    "P-15": {
+      "budget": 143,
+      "deviation": [],
+      "events": 1,
+      "fit": 1841,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2856
+    },
+    "P-3": {
+      "budget": 425,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1427,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8493
+    },
+    "P-7": {
+      "budget": 404,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1426,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8071
+    },
+    "T-1": {
+      "budget": 431,
+      "deviation": [
+        1,
+        2
+      ],
+      "events": 2,
+      "fit": 1437,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 8612
+    },
+    "T-12": {
+      "budget": 122,
+      "deviation": [],
+      "events": 1,
+      "fit": 572,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2430
+    },
+    "T-13": {
+      "budget": 122,
+      "deviation": [],
+      "events": 2,
+      "fit": 572,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 2430
+    },
+    "T-2": {
+      "budget": 432,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1427,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 8625
+    },
+    "T-3": {
+      "budget": 429,
+      "deviation": [
+        1,
+        2
+      ],
+      "events": 2,
+      "fit": 1438,
+      "forest": [
+        1,
+        2
+      ],
+      "periodic": [
+        1,
+        2
+      ],
+      "test": 8579
+    },
+    "T-4": {
+      "budget": 111,
+      "deviation": [
+        1
+      ],
+      "events": 1,
+      "fit": 1136,
+      "forest": [
+        1
+      ],
+      "periodic": [
+        1
+      ],
+      "test": 2217
+    }
+  },
+  "events": 67,
+  "evidence": {
+    "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
+    "labels_sha256": "eca7a421f6da469994d72921872524ea5727f2fe4bbdc2a115d5bbbd942d65bf",
+    "plan_sha256": "9ba64eb3cd1d0eaa4015d005fc4d2723ec79f2608a371b198f9ec43a3970df29",
+    "protocol_commit": "e5dfb96efa24dc7a72972884ab7cee93afaceaef",
+    "source_sha256_lf": {
+      "evaluate": "548d8051865811aa5e04f36a0650680143a9250dfea1131519558a976f328568",
+      "evidence": "0234ecbfe62b3b577b9de2c2b806f6b52df444e16297446c727c0d0548183c04",
+      "fusion": "0c5079010dfbff4a6230fbbee0aff7244d432fdbe58e1404394f735c5fafc888",
+      "point_models": "f02f5fc3b8f3d63f2712d6029869e5e8451180c1ca556cea3735e658d054702b",
+      "review_allocation": "0544afa82561ea38468ce1f746c50d829a66fb531109bdb84c60696eb8a6ec6f"
+    },
+    "temporal_sha256": "ec7e7f9e95d4729b93783a6e2017f97fd03955cfb854128c9b16b2e89651c3de"
+  },
+  "forest_vs_deviation": {
+    "added": [
+      "A-2#1",
+      "A-4#1",
+      "A-7#1",
+      "C-1#2",
+      "D-15#1",
+      "E-1#1",
+      "E-1#2",
+      "E-10#1",
+      "E-10#2",
+      "E-11#1",
+      "E-12#1",
+      "E-12#2",
+      "E-13#2",
+      "P-15#1",
+      "T-12#1",
+      "T-13#1",
+      "T-13#2"
+    ],
+    "lost": []
+  },
+  "found": {
+    "deviation": 48,
+    "forest": 65,
+    "periodic": 67
+  },
+  "hit_points": {
+    "deviation": 3842,
+    "forest": 3809,
+    "periodic": 2212
+  },
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0"
+}
