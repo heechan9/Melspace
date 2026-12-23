@@ -1,0 +1,56 @@
+{
+  "single": {
+    "observed": {
+      "added": [
+        "D-3#1"
+      ],
+      "after": 25,
+      "before": 24,
+      "missing": 0,
+      "opens": 491,
+      "reminders": 911,
+      "reminders_outside": 590
+    },
+    "simulated": {
+      "added": [],
+      "after": 25,
+      "before": 25,
+      "extra_opens_events": [
+        "D-3#1"
+      ],
+      "lost_opens_events": [],
+      "missing": 3220,
+      "opens": 685,
+      "reminders": 733,
+      "reminders_outside": 474
+    }
+  },
+  "union": {
+    "observed": {
+      "added": [
+        "A-5#1",
+        "D-3#1"
+      ],
+      "after": 33,
+      "before": 31,
+      "missing": 0,
+      "opens": 580,
+      "reminders": 1099,
+      "reminders_outside": 749
+    },
+    "simulated": {
+      "added": [],
+      "after": 33,
+      "before": 33,
+      "extra_opens_events": [
+        "A-5#1",
+        "D-3#1"
+      ],
+      "lost_opens_events": [],
+      "missing": 3220,
+      "opens": 830,
+      "reminders": 898,
+      "reminders_outside": 613
+    }
+  }
+}
