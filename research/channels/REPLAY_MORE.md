@@ -3,6 +3,7 @@
 Python 3.12, NumPy 2.3.5, scikit-learn 1.8.0을 사용했다. 저장소 루트에서 [기존 재현 안내](REVIEW_ALLOCATION.md)를 따라 local-temporal과 local-fixed를 만든다. 아래에서 각 실험이 추가된 브랜치까지 실행할 수 있다. 표준 출력의 JSON을 같은 이름의 results/channels 파일과 비교한다. 새 명령은 원본을 수정하지 않는다.
 
 ```sh
+python -m pip install numpy==2.3.5 matplotlib==3.10.8 scikit-learn==1.8.0 scipy==1.17.0 joblib==1.5.3 threadpoolctl==3.6.0
 T=results/local-temporal/temporal.json
 M=results/local-fixed/metrics.json
 python research/channels/fusion.py "$T" "$M"

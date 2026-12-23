@@ -23,3 +23,16 @@ class ModelTests(unittest.TestCase):
         out = evaluate_cases([("c", np.arange(10.), np.zeros(20), [(0, 0), (0, 1)])])
         self.assertEqual(out["found"]["forest"], 2)
         self.assertEqual(out["hit_points"]["forest"], 1)
+
+    def test_train_boundary(self):
+        from unittest.mock import patch
+        from point_models import nasa_cases
+        train, test = np.arange(21.), np.arange(100., 121.)
+        with patch('point_models.telemetry', side_effect=[(train, None), (test, None)]):
+            _, fit, x, _ = next(nasa_cases(None, {"a": {"test_n": 21}}, {"a": []}))
+        np.testing.assert_array_equal(fit, train[:10])
+        with patch('point_models.IsolationForest') as forest:
+            forest.return_value.fit.return_value.score_samples.return_value = np.arange(len(x))
+            choose(fit, x)
+            seen = forest.return_value.fit.call_args.args[0]
+            np.testing.assert_array_equal(seen, features(train[:10]))
