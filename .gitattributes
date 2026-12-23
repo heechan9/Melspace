@@ -1,3 +1,9 @@
 /research/channels/evaluate.py text eol=lf
 /research/channels/protocol.json text eol=lf
 /research/channels/report.py text eol=lf
+/research/channels/temporal_rules.py text eol=lf
+/research/channels/temporal_protocol.json text eol=lf
+/research/channels/temporal.py text eol=lf
+/results/channels/temporal_lock.json text eol=lf
+/results/channels/temporal_summary.json text eol=lf
+/results/channels/temporal_channels.csv text eol=lf

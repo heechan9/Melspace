@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "status": "exploratory_followup_after_viewing_v1_test",
+  "population": "All distinct IDs from the same v1 ZIP. Ambiguous label rows are held. No test-based selection of channels, detectors or thresholds.",
+  "fit": "Univariate column 0. First floor(N/2) of train, one gap, remaining train for calibration. Mean and sample SD, n >= 10, finite, SD >= 1e-9. This study permits fit excursions and flags reference stability as unverified. Original fixed-chart eligibility is preserved separately.",
+  "detectors": "Shewhart absolute z, EWMA(lambda 0.2, steady-state scale), two-sided CUSUM(k 0.5). Each file starts at zero. Missing samples reset memory and split alarm intervals. No reset after alarms.",
+  "calibration": "First ascending grid threshold with at most 5% of observed calibration samples strictly above it. Shewhart and EWMA [3,4,5], CUSUM [4,6,8]. Otherwise hold that detector. This cap is not a test false alarm rate.",
+  "events": "Previous evaluation convention, inclusive intervals, recall, false episodes, point metrics, first-overlap delay, alternative first-match count. Compare three detectors only on their common calibrated channels. Also retain all-method overlap with the original chart.",
+  "inspection": "Separate retrospective ranking, independent of alarm cutoffs. For each valid channel with observations, review ceil(5% of finite test samples) per method. Decreasing statistic then increasing original index. Record boundary ties. Periodic reference selects midpoint ranks floor((2j+1)*N/(2*k)) among the same observed samples, j=0..k-1.",
+  "comparison": "Per-event paired hits in CSV order: both, gained, lost, neither against periodic. Equal reviewed points mandatory. Report overlap with labels per reviewed point, event recall and coverage separately. Empty ratios are null. No threshold tuning, no retroactive detection-delay claims for ranking."
+}
