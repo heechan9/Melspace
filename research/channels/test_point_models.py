@@ -16,6 +16,7 @@ class ModelTests(unittest.TestCase):
         for indices in out.values():
             self.assertEqual(len(set(indices)), 2)
         self.assertEqual(list(out["forest"]), [0, 1])
+        self.assertEqual(list(out["periodic"]), [5, 15])
         self.assertEqual(list(out["deviation"]), [0, 1])
 
     def test_events_and_points(self):
