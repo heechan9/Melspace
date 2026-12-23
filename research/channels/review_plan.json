@@ -1,0 +1,18 @@
+{
+  "basis": "4194494a9cb9daae8b708914abf63dc43b92911f",
+  "scope": "Exploratory retrospective replay of previously examined records. Do not change primary notifications.",
+  "temporal_sha256": "ec7e7f9e95d4729b93783a6e2017f97fd03955cfb854128c9b16b2e89651c3de",
+  "labels_sha256": "eca7a421f6da469994d72921872524ea5727f2fe4bbdc2a115d5bbbd942d65bf",
+  "cohorts": {"common": 7, "stress": 50, "distinct": 5},
+  "distinct_excludes": ["P-10", "P-14"],
+  "gap": 3,
+  "signal": "union for common and distinct, Shewhart only for stress; occupied samples count once",
+  "budget": "ceil(percent * grouped starts / 100) separately per cohort",
+  "primary_percent": 20,
+  "sensitivity_percent": [10, 30],
+  "baseline": "active sample count descending, ASCII channel id ascending, then earlier local start",
+  "alternative": "within-channel rank ascending, baseline order within each round",
+  "outcome": "unique labelled events containing a selected opening index, inclusive bounds",
+  "secondary": "channel coverage, hits per reviewed start, paired gains and losses, sum of active samples reviewed",
+  "gate": "equal counts from same pool, more unique events with no paired loss for a cohort; no operational selection"
+}
