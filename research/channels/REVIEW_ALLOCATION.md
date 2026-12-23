@@ -2,7 +2,7 @@
 
 단일값 50채널에서 점검 대상이 A-5에 32건, P-1에 16건 몰렸습니다. 채널별로 한 건씩 돌아가며 고르면 두 채널에서 각각 7건을 점검하게 됩니다. 점검한 채널은 19개에서 24개로 늘고, 이상 구간 안에서 시작한 알림은 30건에서 44건으로 늘었습니다. 같은 사건의 반복 알림을 한 번만 세면 **17개 사건에서 22개 사건으로 늘었습니다.**
 
-[비교 전 고정한 계획](https://github.com/heechan9/Melspace/commit/8c8ca559facb237357ea09feb6137f0d1491b5d6) · [평가 코드](review_allocation.py) · [결과와 채널별 점검량](../../results/channels/review_allocation.json) · [기존 알림 생성 방식](NOTIFICATIONS.md)
+[비교 전 고정한 계획](https://github.com/heechan9/Melspace/commit/8c8ca559facb237357ea09feb6137f0d1491b5d6) · [최초 실행 1836091](https://github.com/heechan9/Melspace/commit/183609186f84393f9c5d0fcfc5622a730ae8e580) · [현재 평가 코드](review_allocation.py) · [결과와 채널별 점검량](../../results/channels/review_allocation.json) · [기존 알림 생성 방식](NOTIFICATIONS.md)
 
 ## 분모와 판정
 
@@ -56,7 +56,7 @@ python research/channels/temporal.py telemetry.zip --out results/local-temporal
 
 ### 2. 저장한 JSON 두 개로 점검 순서만 비교하기
 
-이 단계는 재학습하지 않습니다. temporal.json 전체와 채널 ID별 라벨을 정규화한 뒤 [계획 파일](review_plan.json)의 SHA-256과 대조합니다. 첫 평가의 metrics.json에서는 채널 ID와 라벨만 사용합니다. 채널 ID가 중복되거나 대상 집합 또는 검사한 내용이 달라지면 중단합니다. 계획 파일 자체는 [사전 기록한 버전](https://github.com/heechan9/Melspace/commit/8c8ca559facb237357ea09feb6137f0d1491b5d6)을 사용하세요.
+이 단계는 재학습하지 않습니다. 입력 자료를 읽기 전에 계획 전체를 정규화해 코드에 고정한 SHA-256과 대조합니다. 기준 커밋, 점검 비율 또는 입력 해시가 바뀌면 중단합니다. 이 검사는 평가 코드가 그대로라는 전제에서 계획 변경을 감지합니다. temporal.json 전체와 채널 ID별 라벨을 정규화한 뒤 [계획 파일](review_plan.json)의 SHA-256과 대조합니다. 첫 평가의 metrics.json에서는 채널 ID와 라벨만 사용합니다. 채널 ID가 중복되거나 대상 집합 또는 검사한 내용이 달라지면 중단합니다. 계획 파일 자체는 [사전 기록한 버전](https://github.com/heechan9/Melspace/commit/8c8ca559facb237357ea09feb6137f0d1491b5d6)을 사용하세요.
 
 ```sh
 python -m unittest discover -s research/channels

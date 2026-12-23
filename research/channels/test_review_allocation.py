@@ -1,8 +1,12 @@
+import json
+from pathlib import Path
 import unittest
+from tempfile import TemporaryDirectory
 from random import Random
 
 from notification import replay
-from review_allocation import Ticket, compare, digest, grouped, measure, prepare, rankings
+from review_allocation import (PLAN, Ticket, check_plan, compare, digest, grouped,
+                               measure, prepare, rankings, run, run_files)
 
 
 class AllocationTest(unittest.TestCase):
@@ -104,3 +108,27 @@ class InputTest(unittest.TestCase):
         self.temporal["channels"]["A"]["methods"]["shewhart"]["alarms"] = [[1, 2]]
         with self.assertRaises(ValueError):
             prepare(self.temporal, self.records, self.plan)
+
+    def test_modified_plan_and_matching_inputs(self):
+        # The fixture has valid data digests but is not the prespecified study.
+        prepare(self.temporal, self.records, self.plan)
+        with self.assertRaisesRegex(ValueError, "Review plan"):
+            run(self.temporal, self.records, self.plan)
+
+
+class PlanTest(unittest.TestCase):
+    def test_pinned_plan_and_single_field_changes(self):
+        plan = json.loads(PLAN.read_bytes())
+        check_plan(plan)
+        for key, value in (("basis", "0" * 40), ("gap", 5), ("primary_percent", 10),
+                           ("temporal_sha256", "0" * 64), ("labels_sha256", "0" * 64)):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "Review plan"):
+                check_plan({**plan, key: value})
+
+    def test_reject_before_input_io(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "modified.json"
+            path.write_text("{}", encoding="utf-8")
+            missing = Path(tmp) / "missing.json"
+            with self.assertRaisesRegex(ValueError, "Review plan"):
+                run_files(missing, missing, path)

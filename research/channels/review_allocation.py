@@ -8,6 +8,8 @@ from typing import NamedTuple
 
 
 PLAN = Path(__file__).with_name("review_plan.json")
+# Canonical JSON from 8c8ca559facb237357ea09feb6137f0d1491b5d6, including the basis SHA.
+PLAN_SHA256 = "9ba64eb3cd1d0eaa4015d005fc4d2723ec79f2608a371b198f9ec43a3970df29"
 
 
 def digest(data):
@@ -129,9 +131,15 @@ def tie_check(pool, labels, percent):
     return checks
 
 
+def check_plan(plan):
+    if digest(plan) != PLAN_SHA256:
+        raise ValueError("Review plan differs from the frozen version")
+
+
 def run(temporal, records, plan):
+    check_plan(plan)
     groups, tickets, labels = prepare(temporal, records, plan)
-    result = {"plan_sha256": digest(plan), "groups": {}}
+    result = {"plan_sha256": PLAN_SHA256, "groups": {}}
     for group, keys in groups.items():
         pool = [t for c in sorted(keys) for t in tickets[c]]
         reachable, _ = measure(pool, labels)
@@ -147,12 +155,18 @@ def run(temporal, records, plan):
     return result
 
 
+def run_files(temporal_path, records_path, plan_path=PLAN):
+    plan = json.loads(plan_path.read_bytes())
+    check_plan(plan)  # Fail before reading the two data files.
+    return run(json.loads(temporal_path.read_bytes()), json.loads(records_path.read_bytes()), plan)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("temporal", type=Path)
     parser.add_argument("records", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    output = run(*(json.loads(p.read_bytes()) for p in (args.temporal, args.records, PLAN)))
+    output = run_files(args.temporal, args.records)
     with args.out.open("x", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
