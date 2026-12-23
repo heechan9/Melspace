@@ -9,7 +9,7 @@
 Python 3.11 이상이 필요합니다. [공개 Kaggle 데이터](https://www.kaggle.com/datasets/patrickfleith/nasa-anomaly-detection-dataset-smap-msl)를 ZIP으로 내려받으세요. 이 평가에서 사용한 ZIP에는 루트에 `labeled_anomalies.csv`, 그 아래 `data/data/train`과 `data/data/test`가 있습니다. 아래 명령은 저장소 루트에서 실행합니다.
 
 ```sh
-python -m pip install numpy matplotlib
+python -m pip install -r research/channels/requirements.txt
 python research/channels/evaluate.py list telemetry.zip
 python research/channels/evaluate.py run telemetry.zip --freeze results/channels/freeze.json --out results/local-channel-report
 ```
