@@ -1,0 +1,30 @@
+#lab{margin-block:66px;scroll-margin-top:20px;overflow-wrap:anywhere}
+#lab h2{font-size:clamp(1.6rem,3vw,2.35rem);margin:.3em 0;letter-spacing:-.04em}
+#lab p:not(.section-label){color:#b6c6d9;font-size:.96rem;max-width:78ch}
+#lab a,#lab summary{color:var(--cyan)}
+#lab .lab-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:15px}
+#lab .lab-pane{padding:clamp(14px,2.2vw,28px);background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+#lab h3{margin:0 0 20px;font-size:1.08rem}
+#lab .lab-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
+#lab button,#lab select{border:1px solid #46607a;border-radius:8px;background:#14243a;padding:9px 14px;max-width:100%;color:var(--bright)}
+#lab button:disabled{opacity:.48;cursor:default}
+#lab button:not(:disabled):hover{border-color:var(--cyan)}
+#lab #lab-start,#lab #lab-next{background:var(--cyan);color:#0b2031;font-weight:700}
+#lab input{flex:1;min-width:90px;accent-color:var(--cyan)}
+#lab output{font-variant-numeric:tabular-nums}
+#lab-total{font-size:clamp(1.4rem,2.5vw,2rem);color:var(--cyan)}
+#lab #lab-lost{color:#ffb489}
+#lab details{margin-top:12px;padding-block:16px}
+#lab-bars>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;margin:14px 0}
+#lab-bars b{font-size:.9rem;font-variant-numeric:tabular-nums}
+#lab-bars span{height:9px;border-radius:3px;background:#26384f;grid-column:1/-1}
+#lab-bars i{display:block;height:100%;border-radius:3px}
+#lab-strip{display:flex;gap:2px}
+#lab-strip i{height:30px;flex:1;background:#26384f}
+#lab-strip i.on{background:var(--cyan)}
+#lab-strip i.mark{outline:2px solid var(--amber);outline-offset:1px}
+#lab-models table{border-collapse:collapse;width:100%;table-layout:fixed;margin:15px 0;font-variant-numeric:tabular-nums}
+#lab-models th,#lab-models td{padding:8px 4px;border-bottom:1px solid #344661;text-align:right}
+#lab-models th:first-child{text-align:left}
+#lab-models caption{text-align:left;color:var(--cyan)}
+@media(max-width:780px){#lab .lab-grid{grid-template-columns:1fr}#lab-models table{font-size:.85rem}#lab-bars b{font-size:.8rem}}

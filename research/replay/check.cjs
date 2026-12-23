@@ -1,0 +1,24 @@
+// Run without a browser. Use only the pinned summary data and a synthetic ticket list.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {createHash} = require('node:crypto');
+const {join} = require('node:path');
+const {select,build} = require('./lab.js');
+const names=['fusion','time_budget','rechecks','point_models','external'];
+const reports=Object.fromEntries(names.map(k=>[k,require('../../results/channels/'+k+'.json')]));
+const bytes=JSON.stringify(reports);
+const digest=createHash('sha256').update(bytes).digest('hex');
+assert(fs.readFileSync(join(__dirname,'lab.js'),'utf8').includes(digest));
+const queue=Array.from({length:100},(_,i)=>({active:2,events:['A#'+i]}));
+const expensive=[{active:3200,events:[]},...queue];
+assert.equal(select([queue,queue,expensive],'30',99).selected[2].length,0);
+assert.equal(select([queue,queue,expensive],'count',99).selected[2].length,99);
+assert.equal(select([queue,queue,queue],'30',99).selected[2].length,99);
+const pool={A:{group:'stress',votes:new Uint8Array(4)}};
+const data={channels:{A:{methods:{ewma:{score:{},alarms:[[1,3]]}}}}};
+const union=build(pool,data,()=>({rounds:[]})).combined;
+assert.deepEqual([...union.A.votes],[0,1,1,1]);
+assert.deepEqual([...pool.A.votes],[0,0,0,0]);
+data.channels.A.methods.ewma.alarms=[[1,4]];
+assert.throws(()=>build(pool,data,()=>({})));
+console.log('Verified report bundle and synthetic selection boundaries',digest);
