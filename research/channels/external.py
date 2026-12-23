@@ -66,6 +66,7 @@ def original_order(times, pairs):
 def run(root):
     windows = json.loads(verified(root/"labels/combined_windows.json", WINDOWS))
     cases, auxiliary, excluded = [], [], {}
+    mapping, reversals = {}, {}
     for key, fingerprint in FILES.items():
         name = f"realKnownCause/{key}.csv"
         csv_text = verified(root/"data"/name, fingerprint)
@@ -75,10 +76,32 @@ def run(root):
         pairs = [(datetime.fromisoformat(a), datetime.fromisoformat(b)) for a,b in windows[name]]
         held = key == "machine_temperature_system_failure"
         fn = original_order if held else split
-        cut, spans, excluded[key] = fn(times, pairs)
+        cut, spans, dropped = fn(times, pairs)
+        mapping[key] = [i for i in range(1, len(pairs)+1) if i not in dropped]
+        excluded[key] = []
+        for i in dropped:
+            a, b = pairs[i-1]
+            reason = ("outside_test" if a < min(times[cut:]) or b > max(times[cut:])
+                      else "no_observations")
+            excluded[key].append({"index": i, "reason": reason})
+        reversals[key] = [i for i in range(1, len(times)) if times[i] <= times[i-1]]
         (auxiliary if held else cases).append((key, values[:cut], values[cut:], spans))
-    return {"evidence": evidence("external"), "files_sha256": FILES,
-            "windows_sha256": WINDOWS, "primary": evaluate_cases(cases), "supplemental": evaluate_cases(auxiliary),
+    def score(group):
+        result = evaluate_cases(group)
+        for key, row in result["channels"].items():
+            for method in ("periodic", "deviation", "forest"):
+                row[method] = [mapping[key][i-1] for i in row[method]]
+        for method, changes in result["forest_vs_deviation"].items():
+            restored = []
+            for event in changes:
+                key, i = event.rsplit("#", 1)
+                restored.append(f"{key}#{mapping[key][int(i)-1]}")
+            result["forest_vs_deviation"][method] = restored
+        return result
+
+    return {"retained_original_windows": mapping, "nonincreasing_indices_zero_based": reversals,
+            "evidence": evidence("external"), "files_sha256": FILES,
+            "windows_sha256": WINDOWS, "primary": score(cases), "supplemental": score(auxiliary),
             "revision": REV, "excluded_original_windows": excluded}
 
 
