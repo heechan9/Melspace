@@ -16,11 +16,18 @@ class SensitivityTests(unittest.TestCase):
         self.assertEqual(pair['unused'], [0, 100])
 
     def test_omit_before_cutoff(self):
-        q = [Ticket('A', 1, 99), Ticket('A', 7, 10), Ticket('B', 5, 1)]
-        lists = queues(q, q, 'B')
-        self.assertEqual(at_count(lists, {'A': [(7, 7)]}, 2)['common'], 1)
+        b = Ticket('B', 5, 120)
+        a, a2 = Ticket('A', 1, 99), Ticket('A', 130, 50)
+        c, d = Ticket('C', 8, 10), Ticket('D', 11, 100)
+        old, new = [c, a2, b, a], [c, b, a2, d, a]
+        self.assertEqual(queues(old, new), [[b, a, c, a2], [b, d, a, c, a2]])
+        lists = queues(old, new, 'B')
+        self.assertEqual(lists, [[a, c, a2], [d, a, c, a2]])
+        labels = {'A': [(1, 1)], 'C': [(8, 8)], 'D': [(11, 11)]}
+        self.assertEqual(at_count(lists, labels, 2),
+                         {'events': [2, 2], 'common': 1, 'gained': ['D#1'], 'lost': ['C#1']})
         with self.assertRaises(ValueError):
-            at_count(lists, {}, 3)
+            at_count(lists, labels, 4)
 
     def test_periodic_endpoints(self):
         self.assertEqual([periodic_gap(n) for n in (1, 20, 21, 40, 41)], [0, 10, 9, 19, 13])
