@@ -1,4 +1,5 @@
 """Fixed-count experiment on the 50 previously inspected channels."""
+from evidence import evidence
 import argparse
 import json
 from pathlib import Path
@@ -40,6 +41,8 @@ def paired(left, right, labels):
 
 
 def fixed(old, new, labels, count=99):
+    if type(count) is not int or count <= 0:
+        raise ValueError("Invalid count")
     for pool in (old, new):
         if len(pool) < count or len({(t.channel, t.start) for t in pool}) != len(pool):
             raise ValueError("Insufficient or duplicate tickets")
@@ -51,7 +54,7 @@ def fixed(old, new, labels, count=99):
 
 def run(rows, old, labels):
     new, used = combine(rows)
-    return {"channels": len(rows), "events": sum(len(labels[c]) for c in rows),
+    return {"evidence": evidence("fusion"), "channels": len(rows), "events": sum(len(labels[c]) for c in rows),
             "with_ewma": used, **fixed(old, new, labels)}
 
 

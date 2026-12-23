@@ -1,10 +1,14 @@
 """Replay observed alarm state. None breaks both the episode and persistence."""
 from collections import Counter
+from evidence import evidence
 from fusion import cli, combine, names
 from review_allocation import Ticket, measure
 
 
-def replay(states, period=20):
+PERIOD = 20
+
+
+def replay(states, period=PERIOD):
     if type(period) is not int or period < 2:
         raise ValueError("Invalid persistence period")
     previous = None
@@ -60,7 +64,8 @@ def run(rows, old, labels):
         masked["lost_opens_events"] = names(base-masked_base)
         masked["extra_opens_events"] = names(masked_base-base)
         out["union" if fusion else "single"] = {"observed": summary, "simulated": masked}
-    return out
+    return dict(out, period=PERIOD, evidence=evidence("rechecks"),
+                mask="every 100th observation after detection", scope="all candidates")
 
 
 if __name__ == "__main__":

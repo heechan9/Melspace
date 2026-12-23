@@ -14,3 +14,9 @@ class BudgetTests(unittest.TestCase):
         for n in (-1, True, 1.2):
             with self.assertRaises(ValueError):
                 prefix([], n, 30)
+            with self.assertRaises(ValueError):
+                prefix([], 10, n)
+            with self.assertRaises(ValueError):
+                prefix([Ticket("A", 0, n)], 10, 1)
+        with self.assertRaises(ValueError):
+            prefix([Ticket("A", 0, 0)], 10, 1)

@@ -1,4 +1,5 @@
 """Retrospective equal point budgets. No threshold selected using labels."""
+from evidence import ARCHIVE, evidence
 import argparse
 import json
 from pathlib import Path
@@ -83,7 +84,8 @@ if __name__ == "__main__":
     args = p.parse_args()
     rows, _, labels = inputs(args.temporal, args.records)
     with archive_snapshot(args.archive) as (archive, checksum):
-        if checksum != "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733":
+        if checksum != ARCHIVE:
             raise ValueError("Unexpected archive")
         result = evaluate_cases(nasa_cases(archive, rows, labels))
+    result["evidence"] = evidence("point_models")
     print(json.dumps(result, sort_keys=True, indent=2))
