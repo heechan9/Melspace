@@ -11,3 +11,4 @@
 /research/channels/notification_protocol.json text eol=lf
 /results/channels/notification_summary.json text eol=lf
 /results/channels/notification_audit.json text eol=lf
+/results/channels/review_allocation.json text eol=lf
