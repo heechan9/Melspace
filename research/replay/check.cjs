@@ -8,7 +8,16 @@ const names=['fusion','time_budget','rechecks','point_models','external'];
 const reports=Object.fromEntries(names.map(k=>[k,require('../../results/channels/'+k+'.json')]));
 const bytes=JSON.stringify(reports);
 const digest=createHash('sha256').update(bytes).digest('hex');
-assert(fs.readFileSync(join(__dirname,'lab.js'),'utf8').includes(digest));
+const runtime=fs.readFileSync(join(__dirname,'lab.js'),'utf8');
+assert(runtime.includes("assert(hash==='"+digest+"')"));
+const dist=process.argv[2];
+assert(dist && process.argv.length===3, 'Pass a deployment directory or --source-only');
+if(dist!=='--source-only'){
+  const published=fs.readFileSync(join(dist,'assets','lab.json'));
+  assert.equal(createHash('sha256').update(published).digest('hex'),digest);
+  assert.equal(fs.readFileSync(join(dist,'lab.js'),'utf8'),runtime);
+  console.log('Verified host asset and runtime');
+}else console.log('Source only, host files not checked');
 const queue=Array.from({length:100},(_,i)=>({active:2,events:['A#'+i]}));
 const expensive=[{active:3200,events:[]},...queue];
 assert.equal(select([queue,queue,expensive],'30',99).selected[2].length,0);

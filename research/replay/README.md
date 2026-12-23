@@ -1,6 +1,6 @@
 # 알림을 더했을 때의 이득과 손실
 
-[사전 비교 조건](../channels/extension_plan.md) · [실행 방법](../channels/REPLAY_MORE.md) · [계산 자료](../../results/channels/) · [기준 코드](https://github.com/heechan9/Melspace/commit/a2cc5a5fe7150cda797f448ab28dda9182bfda8c)
+[사전 비교 조건](../channels/extension_plan.md) · [실행 방법](../channels/REPLAY_MORE.md) · [결합](../../results/channels/fusion.json) · [재점검](../../results/channels/rechecks.json) · [시간](../../results/channels/time_budget.json) · [시점 선택](../../results/channels/point_models.json) · [외부 NAB](../../results/channels/external.json) · [기준 코드](https://github.com/heechan9/Melspace/commit/a2cc5a5fe7150cda797f448ab28dda9182bfda8c)
 
 ## 먼저 볼 결론
 
@@ -29,6 +29,6 @@
 
 기존 비공개 데모의 경보 결합 실험 부분만 공개한다. section.html은 삽입용 조각이다. 원자료와 비공개 호스트는 포함하지 않는다. 호스트가 lab.css와 lab.js를 읽고 기존 채널별 묶음 함수 window.labQueues 및 검증한 pool, temporal을 window.showLab(pool, temporal)에 전달한다. assets/lab.json에는 check.cjs에서 만드는 bytes를 넣는다. 브라우저는 결과 파일과 계산한 점검량, 남은 가상 시간, 추가·누락 사건을 대조한 뒤에만 표시한다.
 
-저장소 루트에서 `node research/replay/check.cjs`로 결과 묶음과 합성 경계 조건을 검사한다. 호스트 쪽에서는 별도로 기존 점검 결과와 400단계 재생을 대조한다. 점검 연습 시간은 브라우저 메모리에서만 처리하고 연구 결과에 반영하지 않는다.
+저장소 루트에서 `node research/replay/check.cjs --source-only`로 결과 묶음과 합성 경계 조건을 검사한다. 실제 배포 디렉터리가 있으면 `node research/replay/check.cjs /path/to/dist`로 배포 JSON 및 JS를 공개 자료와 바이트 단위로 대조한다. 누락되거나 오래된 파일은 실패한다. 호스트 쪽에서는 별도로 기존 점검 결과와 400단계 재생을 대조한다. 점검 연습 시간은 브라우저 메모리에서만 처리하고 연구 결과에 반영하지 않는다.
 
 예상대로 일부 사건을 잃고 총수는 늘었다. 시간 제약을 함께 보면 결론이 달라졌다. Codex가 구현하고 Cubic의 입력 식별과 외부 구간 번호 지적, GitHub Copilot의 집계 해석 검토를 반영했다. 외부 AI가 원본을 재실행한 결과로 보지 않는다.
