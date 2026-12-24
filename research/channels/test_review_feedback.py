@@ -83,8 +83,8 @@ class CrossCheckTest(unittest.TestCase):
     def test_independent_sql_with_overlap_and_ties(self):
         from queue_sql import recount
         from receipt_audit import summarize
-        pool = [Ticket(str(i%7), i, i%3+1) for i in range(130)]
-        labels = {str(i):{1:(0,40),2:(30,70),3:(125,128)} for i in range(7)}
+        pool = [Ticket('센서'+str(i%7), i, i%3+1) for i in range(130)]
+        labels = {'센서'+str(i):{1:(0,40),2:(30,70),3:(125,128)} for i in range(7)}
         self.assertEqual(recount(pool,labels),evaluate(pool,labels))
         chosen = [pool[0],pool[7],pool[35]]
         audit = summarize(chosen, event_index(pool,labels))
@@ -98,3 +98,17 @@ class CrossCheckTest(unittest.TestCase):
         self.assertEqual(old[:6], changed[:6])
         self.assertNotEqual(old[6:], changed[6:])
         self.assertEqual(replay(pool,lambda _:False,9,0)[0],replay(pool,lambda _:True,9,2)[0])
+
+    def test_receipt_provenance(self):
+        from receipt_audit import provenance, REPORT_SHA, INPUT_SHA
+        root = Path(__file__).resolve().parents[2]
+        raw = (root/'results/channels/queue_study.json').read_bytes()
+        _, meta = provenance(raw)
+        self.assertEqual(meta['queue_sha256_lf'], REPORT_SHA)
+        stored = decode((root/'results/channels/receipt_audit.json').read_bytes())['provenance']
+        self.assertEqual(stored, dict(meta, prepared_input_sha256=INPUT_SHA))
+        with self.assertRaisesRegex(ValueError, 'queue report changed'):
+            provenance(raw.replace(b'melspace.queue.v1', b'melspace.queue.v2'))
+        with patch('receipt_audit.sources', return_value={}):
+            with self.assertRaisesRegex(ValueError, 'queue source changed'):
+                provenance(raw)

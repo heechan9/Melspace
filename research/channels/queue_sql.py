@@ -45,7 +45,7 @@ def query(db, lag, reserve):
         curve.append(db.execute('SELECT COUNT(DISTINCT event) FROM matches JOIN chosen USING(channel,start)').fetchone()[0])
     events = {e for e, in db.execute('SELECT DISTINCT event FROM matches JOIN chosen USING(channel,start)')}
     selected = set(db.execute('SELECT channel,start FROM chosen'))
-    payload = json.dumps(groups, separators=(',',':'))+'\n'
+    payload = json.dumps(groups, ensure_ascii=False, allow_nan=False, separators=(',',':'))+'\n'
     missed = [e for e, in db.execute("""SELECT event FROM matches LEFT JOIN chosen USING(channel,start)
                GROUP BY event HAVING COUNT(*)>=3 AND COUNT(step)=0 ORDER BY event""")]
     summary = dict(order_sha256=hashlib.sha256(payload.encode()).hexdigest(), reviewed=len(selected),

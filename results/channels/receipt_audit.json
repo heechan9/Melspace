@@ -178,5 +178,30 @@
         }
       }
     }
+  },
+  "provenance": {
+    "nab_source": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+    "prepared_input_sha256": {
+      "aws": "5cd08f35f55d3a5d3eecf4824d957cafc60f3c8151d984479f43629fe37185f9",
+      "nasa": "b72e353526f02ffac1ec88000baea8817bdef1580f16df3c269f31a4bfcf3407"
+    },
+    "protocol": "7ad42cc00d4d5dc71e99ea3815626d239673f9b6",
+    "queue_sha256_lf": "a7f6596e100114b827a050e60d3d30f7738768a05f0dd9f4f79169fffc4d104e",
+    "review_plan": "9ba64eb3cd1d0eaa4015d005fc4d2723ec79f2608a371b198f9ec43a3970df29",
+    "schema": "melspace.receipts.v1",
+    "source_sha256_lf": {
+      "QUEUE_PLAN.md": "fc3732480531f37ccf395cd9728a76e1d80d1f0c89344737a54d94221d257458",
+      "aws_review.py": "e7bdbbfab9adb79be86543b91eab587599aa6c20e86ff63c84733bc27795af76",
+      "checked_save.py": "c7d7cf3feccca27a9a4522ddba6398dce7afc826d309a9aaf8dbd21b9867c1db",
+      "evaluate.py": "548d8051865811aa5e04f36a0650680143a9250dfea1131519558a976f328568",
+      "evidence.py": "0234ecbfe62b3b577b9de2c2b806f6b52df444e16297446c727c0d0548183c04",
+      "fusion.py": "0c5079010dfbff4a6230fbbee0aff7244d432fdbe58e1404394f735c5fafc888",
+      "queue_study.py": "99427f77cedf0a165a515d716b566d00c4136d53401a3d273802bd8a92a305d8",
+      "receipt_audit.py": "60ad73ca4d30b3c5d4077ce016f6d20a1ddc88075087d591e9aba64b36b453c5",
+      "review_allocation.py": "0544afa82561ea38468ce1f746c50d829a66fb531109bdb84c60696eb8a6ec6f",
+      "review_feedback.py": "ec5fb07f0a515eadf79962874caf29ae976113c49529ae413459eb5684f113fd",
+      "temporal_rules.py": "08030efb5ccbc19dc45629a50415c8c327979fd7f1293cd548349c914dae7f9a",
+      "time_budget.py": "5fb9e7ff7aad6e628a2d7ead7632cd00bed77b552ec517cff1655b51a686ac6c"
+    }
   }
 }
