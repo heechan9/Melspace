@@ -13,3 +13,14 @@ Serve or deploy **only** `public-demo/site/` as a static site. This project uses
 The 99-alert comparison is primary. The AWS 45-alert comparison is secondary. Time limits use the cost of the longest-first queue's first 99 alerts for the selected overhead, stopping before the first overrun. These costs are hypothetical. The separate synthetic exercise is for explanation only.
 
 [SMAP / MSL results](../research/replay/README.md) · [NAB AWS results](../research/channels/AWS_REVIEW.md)
+
+## Independent release check
+
+Run both commands at the repository root before publishing.
+
+~~~sh
+node public-demo/build.cjs --check
+python public-demo/audit.py
+~~~
+
+The build pins the four LF-normalized input snapshots before parsing. The Python check independently compares channel totals, AWS event sets, NASA paired counts and time costs against all seven rows. It reads the static assignment as JSON without executing it. An intentional change requires a reviewed snapshot update in both checks. These are release checks and do not monitor a live browser.
