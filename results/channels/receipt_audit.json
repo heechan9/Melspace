@@ -1,0 +1,182 @@
+{
+  "aws": {
+    "combined": {
+      "d3_q0": {
+        "all": {
+          "distinct": 8,
+          "max_channel_reviews": 37,
+          "positive": 19,
+          "redundant": 11
+        },
+        "received": {
+          "distinct": 8,
+          "max_channel_reviews": 27,
+          "positive": 15,
+          "redundant": 7
+        }
+      },
+      "d3_q2": {
+        "all": {
+          "distinct": 9,
+          "max_channel_reviews": 32,
+          "positive": 21,
+          "redundant": 12
+        },
+        "received": {
+          "distinct": 8,
+          "max_channel_reviews": 23,
+          "positive": 15,
+          "redundant": 7
+        }
+      },
+      "d9_q0": {
+        "all": {
+          "distinct": 9,
+          "max_channel_reviews": 14,
+          "positive": 19,
+          "redundant": 10
+        },
+        "received": {
+          "distinct": 0,
+          "max_channel_reviews": 0,
+          "positive": 0,
+          "redundant": 0
+        }
+      }
+    },
+    "single": {
+      "d3_q0": {
+        "all": {
+          "distinct": 6,
+          "max_channel_reviews": 46,
+          "positive": 26,
+          "redundant": 20
+        },
+        "received": {
+          "distinct": 6,
+          "max_channel_reviews": 26,
+          "positive": 25,
+          "redundant": 19
+        }
+      },
+      "d3_q2": {
+        "all": {
+          "distinct": 6,
+          "max_channel_reviews": 46,
+          "positive": 24,
+          "redundant": 18
+        },
+        "received": {
+          "distinct": 6,
+          "max_channel_reviews": 23,
+          "positive": 20,
+          "redundant": 14
+        }
+      },
+      "d9_q0": {
+        "all": {
+          "distinct": 9,
+          "max_channel_reviews": 16,
+          "positive": 25,
+          "redundant": 16
+        },
+        "received": {
+          "distinct": 0,
+          "max_channel_reviews": 0,
+          "positive": 0,
+          "redundant": 0
+        }
+      }
+    }
+  },
+  "nasa": {
+    "combined": {
+      "d3_q0": {
+        "all": {
+          "distinct": 21,
+          "max_channel_reviews": 17,
+          "positive": 48,
+          "redundant": 27
+        },
+        "received": {
+          "distinct": 21,
+          "max_channel_reviews": 5,
+          "positive": 30,
+          "redundant": 9
+        }
+      },
+      "d3_q2": {
+        "all": {
+          "distinct": 22,
+          "max_channel_reviews": 15,
+          "positive": 43,
+          "redundant": 21
+        },
+        "received": {
+          "distinct": 22,
+          "max_channel_reviews": 5,
+          "positive": 31,
+          "redundant": 9
+        }
+      },
+      "d9_q0": {
+        "all": {
+          "distinct": 26,
+          "max_channel_reviews": 5,
+          "positive": 36,
+          "redundant": 10
+        },
+        "received": {
+          "distinct": 0,
+          "max_channel_reviews": 0,
+          "positive": 0,
+          "redundant": 0
+        }
+      }
+    },
+    "single": {
+      "d3_q0": {
+        "all": {
+          "distinct": 18,
+          "max_channel_reviews": 27,
+          "positive": 47,
+          "redundant": 29
+        },
+        "received": {
+          "distinct": 18,
+          "max_channel_reviews": 8,
+          "positive": 33,
+          "redundant": 15
+        }
+      },
+      "d3_q2": {
+        "all": {
+          "distinct": 20,
+          "max_channel_reviews": 22,
+          "positive": 46,
+          "redundant": 26
+        },
+        "received": {
+          "distinct": 19,
+          "max_channel_reviews": 7,
+          "positive": 33,
+          "redundant": 14
+        }
+      },
+      "d9_q0": {
+        "all": {
+          "distinct": 22,
+          "max_channel_reviews": 7,
+          "positive": 44,
+          "redundant": 22
+        },
+        "received": {
+          "distinct": 0,
+          "max_channel_reviews": 0,
+          "positive": 0,
+          "redundant": 0
+        }
+      }
+    }
+  }
+}

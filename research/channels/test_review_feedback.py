@@ -75,3 +75,24 @@ class ReplayTest(unittest.TestCase):
                 publish(path, {'n':2})
             verify(path.read_bytes(), {'n':1})
             self.assertEqual(list(path.parent.iterdir()), [path])
+
+
+class CrossCheckTest(unittest.TestCase):
+    def test_independent_sql_with_overlap_and_ties(self):
+        from queue_sql import recount
+        from receipt_audit import summarize
+        pool = [Ticket(str(i%7), i, i%3+1) for i in range(130)]
+        labels = {str(i):{1:(0,40),2:(30,70),3:(125,128)} for i in range(7)}
+        self.assertEqual(recount(pool,labels),evaluate(pool,labels))
+        chosen = [pool[0],pool[7],pool[35]]
+        audit = summarize(chosen, event_index(pool,labels))
+        self.assertEqual(audit,dict(positive=3, distinct=2,redundant=1,max_channel_reviews=3))
+
+    def test_concentrated_feedback_cannot_see_future(self):
+        pool = [Ticket(str(i%4),i,1) for i in range(160)]
+        old = replay(pool, lambda t: t.channel=='0', 3, 0)[0]
+        positive = set(sum(old[:3], []))
+        changed = replay(pool, lambda t: (t.channel=='0') == (t in positive), 3, 0)[0]
+        self.assertEqual(old[:6], changed[:6])
+        self.assertNotEqual(old[6:], changed[6:])
+        self.assertEqual(replay(pool,lambda _:False,9,0)[0],replay(pool,lambda _:True,9,2)[0])
