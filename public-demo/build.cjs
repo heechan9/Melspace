@@ -1,6 +1,18 @@
 /* Project aggregates only. No channel names, alarm timelines or session data. */
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
-const read=name=>require('../results/channels/'+name+'.json');
+// Pin the actual bytes parsed here. CRLF line endings are harmless.
+const {createHash}=require('node:crypto');
+const pinned={
+  aws_review:'c93d7c2b8edfd4092735dc439e4dcd72aa3f72c4f9068a2ec17662d271748074',
+  fusion:'4819666e45563c3bd0953567e3b5078eb18c972ab25c42a2471c2b1406d30009',
+  review_allocation:'ce32060d1c6d4fd0c090fa06713ac151301a08fff32cdb2fc1076efaf25b2125',
+  time_budget:'d2705eff59242ef34decdce07665c1a5ecf07b6c31ea238a5c6d774b8f0bb0fa'
+};
+function read(name){
+  const raw=fs.readFileSync(path.join(__dirname,'../results/channels',name+'.json'),'utf8').replaceAll('\r\n','\n');
+  assert.equal(createHash('sha256').update(raw).digest('hex'),pinned[name],name+' source snapshot changed');
+  return JSON.parse(raw);
+}
 const base=read('review_allocation').groups.stress, combo=read('fusion');
 const aws=read('aws_review'), t=read('time_budget').by_overhead;
 const out=path.join(__dirname,'site');
