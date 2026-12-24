@@ -4,6 +4,10 @@
 
 # MelSpace
 
+**공개 웹데모**　[한국어로 체험하기](https://melspace.vercel.app/?lang=ko) · [Explore in English](https://melspace.vercel.app/?lang=en) · [구성과 검증](public-demo/README.md)
+
+NASA와 AWS의 점검 조건을 바꿔 보고, 가상 신호에서 반복 알림을 묶어 보세요. 선택한 비교 결과를 한글이나 영어 PNG로 저장할 수 있습니다.
+
 위성과 우주 탐사선은 온도, 전력 같은 상태를 숫자로 계속 기록해 지상으로 보냅니다. MelSpace는 NASA가 공개한 이런 센서 기록에서 **평소와 다른 구간을 찾아보는 학습형 프로젝트**입니다. 간단한 방법부터 시작해, 찾아낸 구간이 실제로 표시된 이상 구간과 얼마나 맞는지 같은 기준으로 비교합니다.
 
 [한국어 결과 그림](docs/figures/MelSpace_NASA_ko.svg) · [English results](docs/figures/MelSpace_NASA_en.svg) · [외부 AWS 검증](research/channels/AWS_REVIEW.md)
