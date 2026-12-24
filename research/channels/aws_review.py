@@ -30,6 +30,29 @@ PLAN = pinned('aws_plan.json', '5fb996a69b109263c09abd5755661da6052d7689fe629544
 HASHES = pinned('aws_bytes.json', '73e106efd99c8753ecb44a3a538dcee7ffc35fccb3a3fbdbc91a599ddfa5e1cb')
 
 
+# Exact LF-normalized dependencies at the MelSpace baseline recorded in aws_plan.json.
+BASELINES = {
+    'd1bce509caefeaf9b2f5b7a39e7b6409c0f88b4d': {
+        "evaluate.py": "548d8051865811aa5e04f36a0650680143a9250dfea1131519558a976f328568",
+        "temporal_rules.py": "08030efb5ccbc19dc45629a50415c8c327979fd7f1293cd548349c914dae7f9a",
+        "review_allocation.py": "0544afa82561ea38468ce1f746c50d829a66fb531109bdb84c60696eb8a6ec6f",
+        "evidence.py": "0234ecbfe62b3b577b9de2c2b806f6b52df444e16297446c727c0d0548183c04",
+        "fusion.py": "0c5079010dfbff4a6230fbbee0aff7244d432fdbe58e1404394f735c5fafc888",
+        "time_budget.py": "5fb9e7ff7aad6e628a2d7ead7632cd00bed77b552ec517cff1655b51a686ac6c"
+    }
+}
+
+
+def provenance(directory=HERE):
+    baseline = PLAN['melspace']
+    expected = BASELINES[baseline]
+    sources = {f: sha256((directory / f).read_text(encoding='utf8').encode()).hexdigest()
+               for f in [*expected, 'aws_review.py']}
+    if any(sources[f] != digest for f, digest in expected.items()):
+        raise ValueError('MelSpace baseline source mismatch')
+    return {'baseline': baseline, 'source_sha256_lf': sources, 'protocol': PROTOCOL}
+
+
 def read(root, name):
     data = (root / name).read_bytes()
     if sha256(data).hexdigest() != HASHES[name]:
@@ -106,7 +129,11 @@ def windows(times, raw):
         if a < times[0] or b > times[-1]:
             exclude[i] = 'before' if b < times[0] else 'after' if a > times[-1] else 'boundary'
         else:
-            include[i] = (bisect_left(times, a), bisect_right(times, b)-1)
+            lo, hi = bisect_left(times, a), bisect_right(times, b)-1
+            if lo > hi:
+                exclude[i] = 'no_observations'
+            else:
+                include[i] = (lo, hi)
     return include, exclude
 
 
@@ -154,7 +181,8 @@ if __name__ == '__main__':
     parser.add_argument('--freeze', action='store_true')
     args = parser.parse_args()
     data = {k: parse(read(args.root, 'data/'+k)) for k in PLAN['files']}
-    expected = encode(freeze(data))
+    meta = provenance()
+    expected = encode({'provenance': meta, 'channels': freeze(data)})
     if args.freeze:
         with args.lock.open('x', encoding='utf8', newline='\n') as stream:
             stream.write(expected)
@@ -162,4 +190,7 @@ if __name__ == '__main__':
         lock = args.lock.read_text(encoding='utf8')
         if lock != expected:
             raise ValueError('training lock mismatch')
-        print(encode(evaluate(data, json.loads(lock), args.root)), end='')
+        result = evaluate(data, json.loads(lock)['channels'], args.root)
+        result['provenance'] = meta
+        result['lock_sha256_lf'] = sha256(lock.encode()).hexdigest()
+        print(encode(result), end='')

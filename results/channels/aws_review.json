@@ -783,8 +783,22 @@
   },
   "k": 99,
   "k20": 45,
+  "lock_sha256_lf": "aa58389feae4164d1860c8a946d3178019435d4d3e51caada50f45fa33da3da6",
   "possible_99": true,
   "protocol": "dea893bb5e6617f2c667aa251e3b3ceb3f81f444",
+  "provenance": {
+    "baseline": "d1bce509caefeaf9b2f5b7a39e7b6409c0f88b4d",
+    "protocol": "dea893bb5e6617f2c667aa251e3b3ceb3f81f444",
+    "source_sha256_lf": {
+      "aws_review.py": "e7bdbbfab9adb79be86543b91eab587599aa6c20e86ff63c84733bc27795af76",
+      "evaluate.py": "548d8051865811aa5e04f36a0650680143a9250dfea1131519558a976f328568",
+      "evidence.py": "0234ecbfe62b3b577b9de2c2b806f6b52df444e16297446c727c0d0548183c04",
+      "fusion.py": "0c5079010dfbff4a6230fbbee0aff7244d432fdbe58e1404394f735c5fafc888",
+      "review_allocation.py": "0544afa82561ea38468ce1f746c50d829a66fb531109bdb84c60696eb8a6ec6f",
+      "temporal_rules.py": "08030efb5ccbc19dc45629a50415c8c327979fd7f1293cd548349c914dae7f9a",
+      "time_budget.py": "5fb9e7ff7aad6e628a2d7ead7632cd00bed77b552ec517cff1655b51a686ac6c"
+    }
+  },
   "seconds": 4105,
   "sizes": [
     221,

@@ -1,9 +1,11 @@
 import unittest
+from tempfile import TemporaryDirectory
+from pathlib import Path
 from datetime import datetime, timedelta
 
 import numpy as np
 
-from aws_review import budgets, calibrate, hits, windows
+from aws_review import HERE, budgets, calibrate, hits, windows, provenance
 from review_allocation import Ticket
 
 
@@ -29,10 +31,30 @@ class AWSReview(unittest.TestCase):
         self.assertEqual(hits([Ticket('a',59,1)]*2, {'a':included}), {'a#3','a#4'})
         self.assertEqual(hits([Ticket('a',0,1)], {'a':included}), {'a#3'})
 
+    def test_without_sample(self):
+        a = self.t[4] + timedelta(seconds=1)
+        b = self.t[4] + timedelta(seconds=59)
+        inc, exc = windows(self.t, [(str(a), str(b)), (str(b), str(self.t[5]))])
+        self.assertEqual((inc, exc), ({2: (5, 5)}, {1: 'no_observations'}))
+
+    def test_source_lock(self):
+        original = provenance()
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in original['source_sha256_lf']:
+                (root/name).write_bytes((HERE/name).read_bytes())
+            self.assertEqual(provenance(root), original)
+            (root/'aws_review.py').write_text('# changed')
+            self.assertNotEqual(provenance(root), original)
+            (root/'temporal_rules.py').write_text('# changed')
+            with self.assertRaises(ValueError):
+                provenance(root)
+
     def test_short_pool(self):
         q = [Ticket('a', i*5, 1) for i in range(11)]
         cfg, picked = budgets([q,q,q[:2]])
         self.assertFalse(cfg['possible_99'])
         self.assertEqual((cfg['k'],cfg['k20']), (2,2))
-        self.assertEqual([len(x) for x in picked['time']], [2,2,2])
+        for mode in ('count','fraction','time'):
+            self.assertEqual([len(x) for x in picked[mode]], [2,2,2])
         self.assertEqual(budgets([[],[],[]])[0]['seconds'],0)
