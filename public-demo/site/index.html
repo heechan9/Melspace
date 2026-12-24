@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070e1b">
+<meta name="description" content="멜스페이스에서 NASA와 AWS의 이상 신호를 비교해 보세요. Compare alert review strategies using NASA and AWS results.">
+<title>MelSpace · 멜스페이스 | Spacecraft Telemetry Explorer</title>
+<link rel="icon" href="/orbit.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo.css">
+<script src="data.js" defer></script><script src="demo.js" defer></script>
+</head>
+<body id="top">
+<header><div class="wide bar">
+<a class="logo" href="#top"><img src="orbit.svg" width="39" height="39" alt="">MelSpace</a>
+<nav><a href="#compare" data-k="compare">결과 비교</a><a href="#group" data-k="practice">알림 묶기</a><a href="#method" data-k="method">평가 방법</a></nav>
+<a class="git" href="https://github.com/heechan9/Melspace" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<button id="lang" lang="en">English</button>
+</div></header>
+<main>
+<section class="hero"><div class="wide hero-in">
+<div class="intro">
+<div class="tag">SPACECRAFT TELEMETRY EXPLORER</div>
+<h1>멜스페이스</h1>
+<p data-k="intro">위성과 화성 탐사차가 보내온 수많은 경보 중 무엇부터 살펴볼까요? 멜스페이스는 NASA의 공개 센서 기록으로 이상 신호를 찾고, 점검 순서에 따라 놓치는 사건이 어떻게 달라지는지 연구합니다.</p>
+<div class="actions"><a class="primary" href="#compare" data-k="go">점검 순서 비교하기 ↓</a><a href="#group" data-k="try">반복 알림 묶어보기</a></div>
+</div>
+<svg class="hero-orbit" id="hero-orbit" viewBox="0 0 420 220" aria-hidden="true" focusable="false">
+  <path d="M62 132C55 87 125 43 216 32C309 21 377 41 372 82C367 125 296 170 204 182C115 194 68 175 62 132Z" fill="none" stroke="#a8d6ff" stroke-opacity=".75" stroke-dasharray="2 6" stroke-width="1.2"/>
+  <g transform="translate(339 126) rotate(-17)">
+    <g id="hero-satellite">
+      <circle r="34" fill="#66befa" opacity=".10"/>
+      <path d="M-37-8H-13V8H-37ZM13-8H37V8H13Z" fill="#1b3a68" stroke="#a4e6ff" stroke-width="1.4"/>
+      <path d="M-29-8V8M-21-8V8M21-8V8M29-8V8M-37 0H37" stroke="#7bb3f1" stroke-width=".7"/>
+      <rect x="-12" y="-10" width="24" height="20" rx="4" fill="#162445" stroke="#c8f3ff" stroke-width="1.6"/>
+      <path d="M0-10v-13m-7 0h14M-5 4H5" stroke="#d6ecff" stroke-width="1.5"/>
+      <circle cx="0" cy="-2" r="2" fill="#ffd886"/>
+    </g>
+  </g></svg></div></section>
+<section class="wide" id="compare">
+<div class="section-head"><div><div class="tag">01  /  REVIEW STRATEGIES</div>
+<h2 data-k="question">어떤 순서로 보면 이상을 덜 놓칠까요?</h2></div>
+<div class="switch" id="dataset" role="group" aria-label="Dataset">
+<button data-d="nasa" aria-pressed="true">NASA</button><button data-d="cloud" aria-pressed="false">AWS</button>
+</div></div>
+<p id="source"></p>
+<div class="block">
+<div class="controls"><div class="switch" role="group" id="modes" aria-label="Review budget"></div>
+<button class="save" id="save"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-k="save">결과 이미지 저장</span></button></div>
+<div id="panel" aria-live="polite" aria-atomic="true">
+<div class="plot"><div class="caption"><b data-k="found">확인한 이상 사건</b><span id="total"></span></div><div id="rows"></div></div>
+<aside><div class="eyebrow" data-k="effect">두 번째 방식에 이동평균 경보를 더하면</div>
+<h3 id="delta"></h3><p id="gains"></p><p id="why"></p></aside>
+</div>
+<div class="rule"><p id="rule"></p><label id="overhead"><span data-k="fixed">건당 기본 시간</span>
+<select id="cost"><option value="10">10 s</option><option value="30" selected>30 s</option><option value="60">60 s</option></select></label></div>
+</div>
+<p id="contrast"></p>
+</section>
+<section id="group" class="wide">
+<div class="tag">02  /  ALERT GROUPING</div>
+<h2 data-k="groupTitle">반복 알림은 어디까지 묶을까요?</h2>
+<p data-k="groupIntro">가상 센서의 예시예요. 경보가 꺼진 구간이 짧으면 다음 경보를 앞선 알림에 묶습니다. 묶는 기준을 바꿔서 첫 알림과 놓치는 사건을 확인해 보세요.</p>
+<div class="block experiment">
+<div><div class="caption"><b data-k="signal">가상 센서 신호</b><span data-k="steps">24개 시점</span></div>
+<div id="strip" aria-hidden="true"></div>
+<div class="legend"><span data-k="on">경보 발생</span><span data-k="open">알림 시작</span><span data-k="event">이상 구간</span></div></div>
+<div class="adjust"><label for="gap" data-k="gap">묶을 수 있는 최대 공백</label> <output for="gap" id="value"></output>
+<input type="range" min="0" max="5" value="3" id="gap">
+<div id="outcome" role="status"></div><p id="explain"></p></div>
+</div>
+</section>
+<section id="method" class="wide">
+<div class="tag">03  /  METHODS</div><h2 data-k="method">평가 방법</h2>
+<details><summary data-k="s1"></summary><p data-k="d1"></p></details>
+<details><summary data-k="s2"></summary><p data-k="d2"></p></details>
+<details><summary data-k="s3"></summary><p data-k="d3"></p></details>
+<div class="sources"><a href="https://github.com/heechan9/Melspace/blob/7a14eae993ed4b446a75ff92cb50771451c3e9de/research/replay/README.md" data-k="nasaLink">NASA 실험 기록 ↗</a><a href="https://github.com/heechan9/Melspace/blob/7a14eae993ed4b446a75ff92cb50771451c3e9de/research/channels/AWS_REVIEW.md" data-k="awsLink">AWS 검증 기록 ↗</a></div>
+</section>
+</main><footer class="wide"><b>MelSpace</b><span data-k="note"></span><a href="#top" data-k="top">맨 위로 ↑</a></footer>
+<noscript>비교 화면에는 JavaScript가 필요합니다. Enable JavaScript to compare results.</noscript>
+</body></html>
