@@ -1,0 +1,809 @@
+{
+  "comparisons": {
+    "count": {
+      "events": [
+        [
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_77c1ca#1",
+          "ec2_cpu_utilization_fe7f93#2",
+          "ec2_disk_write_bytes_c0d644#1",
+          "ec2_disk_write_bytes_c0d644#2",
+          "grok_asg_anomaly#3"
+        ],
+        [
+          "ec2_cpu_utilization_24ae8d#1",
+          "ec2_cpu_utilization_24ae8d#2",
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_77c1ca#1",
+          "ec2_cpu_utilization_fe7f93#2",
+          "ec2_disk_write_bytes_c0d644#1",
+          "ec2_disk_write_bytes_c0d644#2",
+          "grok_asg_anomaly#3"
+        ],
+        [
+          "ec2_cpu_utilization_24ae8d#1",
+          "ec2_cpu_utilization_24ae8d#2",
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_77c1ca#1",
+          "ec2_cpu_utilization_fe7f93#2",
+          "ec2_disk_write_bytes_c0d644#1",
+          "ec2_disk_write_bytes_c0d644#2",
+          "grok_asg_anomaly#3"
+        ]
+      ],
+      "found": [
+        7,
+        9,
+        9
+      ],
+      "gained": [],
+      "lost": [],
+      "reviewed": [
+        99,
+        99,
+        99
+      ]
+    },
+    "fraction": {
+      "events": [
+        [
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_77c1ca#1",
+          "ec2_cpu_utilization_fe7f93#2",
+          "grok_asg_anomaly#3"
+        ],
+        [
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_fe7f93#2",
+          "ec2_disk_write_bytes_c0d644#1",
+          "ec2_disk_write_bytes_c0d644#2",
+          "grok_asg_anomaly#3"
+        ],
+        [
+          "ec2_cpu_utilization_24ae8d#1",
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_77c1ca#1",
+          "ec2_cpu_utilization_fe7f93#2",
+          "ec2_disk_write_bytes_c0d644#1",
+          "ec2_disk_write_bytes_c0d644#2",
+          "grok_asg_anomaly#3"
+        ]
+      ],
+      "found": [
+        5,
+        6,
+        8
+      ],
+      "gained": [
+        "ec2_cpu_utilization_24ae8d#1",
+        "ec2_cpu_utilization_77c1ca#1"
+      ],
+      "lost": [],
+      "reviewed": [
+        45,
+        45,
+        45
+      ]
+    },
+    "time": {
+      "events": [
+        [
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_77c1ca#1",
+          "ec2_cpu_utilization_fe7f93#2",
+          "ec2_disk_write_bytes_c0d644#1",
+          "ec2_disk_write_bytes_c0d644#2",
+          "grok_asg_anomaly#3"
+        ],
+        [
+          "ec2_cpu_utilization_24ae8d#1",
+          "ec2_cpu_utilization_24ae8d#2",
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_77c1ca#1",
+          "ec2_cpu_utilization_fe7f93#2",
+          "ec2_disk_write_bytes_c0d644#1",
+          "ec2_disk_write_bytes_c0d644#2",
+          "grok_asg_anomaly#3"
+        ],
+        [
+          "ec2_cpu_utilization_24ae8d#1",
+          "ec2_cpu_utilization_53ea38#2",
+          "ec2_cpu_utilization_5f5533#2",
+          "ec2_cpu_utilization_77c1ca#1",
+          "ec2_cpu_utilization_fe7f93#2",
+          "ec2_disk_write_bytes_c0d644#1",
+          "ec2_disk_write_bytes_c0d644#2",
+          "grok_asg_anomaly#3"
+        ]
+      ],
+      "found": [
+        7,
+        9,
+        8
+      ],
+      "gained": [],
+      "lost": [
+        "ec2_cpu_utilization_24ae8d#2"
+      ],
+      "reviewed": [
+        99,
+        100,
+        55
+      ]
+    }
+  },
+  "eligible": 9,
+  "events": 11,
+  "files": {
+    "realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv": {
+      "all_windows": 2,
+      "count": {
+        "events": [
+          [
+            "ec2_cpu_utilization_24ae8d#1",
+            "ec2_cpu_utilization_24ae8d#2"
+          ],
+          [
+            "ec2_cpu_utilization_24ae8d#1",
+            "ec2_cpu_utilization_24ae8d#2"
+          ],
+          [
+            "ec2_cpu_utilization_24ae8d#1",
+            "ec2_cpu_utilization_24ae8d#2"
+          ]
+        ],
+        "found": [
+          2,
+          2,
+          2
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          10,
+          10,
+          10
+        ]
+      },
+      "ewma": true,
+      "excluded": {},
+      "fraction": {
+        "events": [
+          [],
+          [],
+          [
+            "ec2_cpu_utilization_24ae8d#1"
+          ]
+        ],
+        "found": [
+          0,
+          0,
+          1
+        ],
+        "gained": [
+          "ec2_cpu_utilization_24ae8d#1"
+        ],
+        "lost": [],
+        "reviewed": [
+          2,
+          2,
+          2
+        ]
+      },
+      "hold": null,
+      "k": 10,
+      "k20": 2,
+      "possible_99": false,
+      "seconds": 310,
+      "sizes": [
+        10,
+        10,
+        10
+      ],
+      "test_windows": [
+        1,
+        2
+      ]
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv": {
+      "all_windows": 2,
+      "count": {
+        "events": [
+          [
+            "ec2_cpu_utilization_53ea38#2"
+          ],
+          [
+            "ec2_cpu_utilization_53ea38#2"
+          ],
+          [
+            "ec2_cpu_utilization_53ea38#2"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          23,
+          23,
+          23
+        ]
+      },
+      "ewma": true,
+      "excluded": {
+        "1": "before"
+      },
+      "fraction": {
+        "events": [
+          [
+            "ec2_cpu_utilization_53ea38#2"
+          ],
+          [
+            "ec2_cpu_utilization_53ea38#2"
+          ],
+          [
+            "ec2_cpu_utilization_53ea38#2"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          6,
+          6,
+          6
+        ]
+      },
+      "hold": null,
+      "k": 23,
+      "k20": 6,
+      "possible_99": false,
+      "seconds": 714,
+      "sizes": [
+        26,
+        26,
+        23
+      ],
+      "test_windows": [
+        2
+      ]
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv": {
+      "all_windows": 2,
+      "count": {
+        "events": [
+          [
+            "ec2_cpu_utilization_5f5533#2"
+          ],
+          [
+            "ec2_cpu_utilization_5f5533#2"
+          ],
+          [
+            "ec2_cpu_utilization_5f5533#2"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          4,
+          4,
+          4
+        ]
+      },
+      "ewma": true,
+      "excluded": {
+        "1": "before"
+      },
+      "fraction": {
+        "events": [
+          [
+            "ec2_cpu_utilization_5f5533#2"
+          ],
+          [
+            "ec2_cpu_utilization_5f5533#2"
+          ],
+          [
+            "ec2_cpu_utilization_5f5533#2"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hold": null,
+      "k": 4,
+      "k20": 1,
+      "possible_99": false,
+      "seconds": 127,
+      "sizes": [
+        4,
+        4,
+        70
+      ],
+      "test_windows": [
+        2
+      ]
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv": {
+      "all_windows": 1,
+      "count": {
+        "events": [
+          [
+            "ec2_cpu_utilization_77c1ca#1"
+          ],
+          [
+            "ec2_cpu_utilization_77c1ca#1"
+          ],
+          [
+            "ec2_cpu_utilization_77c1ca#1"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          36,
+          36,
+          36
+        ]
+      },
+      "ewma": true,
+      "excluded": {},
+      "fraction": {
+        "events": [
+          [],
+          [],
+          [
+            "ec2_cpu_utilization_77c1ca#1"
+          ]
+        ],
+        "found": [
+          0,
+          0,
+          1
+        ],
+        "gained": [
+          "ec2_cpu_utilization_77c1ca#1"
+        ],
+        "lost": [],
+        "reviewed": [
+          9,
+          9,
+          9
+        ]
+      },
+      "hold": null,
+      "k": 36,
+      "k20": 9,
+      "possible_99": false,
+      "seconds": 1172,
+      "sizes": [
+        44,
+        44,
+        36
+      ],
+      "test_windows": [
+        1
+      ]
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_825cc2.csv": {
+      "all_windows": 1,
+      "hold": "irregular"
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv": {
+      "all_windows": 1,
+      "hold": "irregular"
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_c6585a.csv": {
+      "all_windows": 0,
+      "count": {
+        "events": [
+          [],
+          [],
+          []
+        ],
+        "found": [
+          0,
+          0,
+          0
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          8,
+          8,
+          8
+        ]
+      },
+      "ewma": true,
+      "excluded": {},
+      "fraction": {
+        "events": [
+          [],
+          [],
+          []
+        ],
+        "found": [
+          0,
+          0,
+          0
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          2,
+          2,
+          2
+        ]
+      },
+      "hold": null,
+      "k": 8,
+      "k20": 2,
+      "possible_99": false,
+      "seconds": 248,
+      "sizes": [
+        8,
+        8,
+        8
+      ],
+      "test_windows": []
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv": {
+      "all_windows": 3,
+      "count": {
+        "events": [
+          [
+            "ec2_cpu_utilization_fe7f93#2"
+          ],
+          [
+            "ec2_cpu_utilization_fe7f93#2"
+          ],
+          [
+            "ec2_cpu_utilization_fe7f93#2"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          35,
+          35,
+          35
+        ]
+      },
+      "ewma": false,
+      "excluded": {
+        "1": "before"
+      },
+      "fraction": {
+        "events": [
+          [
+            "ec2_cpu_utilization_fe7f93#2"
+          ],
+          [
+            "ec2_cpu_utilization_fe7f93#2"
+          ],
+          [
+            "ec2_cpu_utilization_fe7f93#2"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          7,
+          7,
+          7
+        ]
+      },
+      "hold": null,
+      "k": 35,
+      "k20": 7,
+      "possible_99": false,
+      "seconds": 1138,
+      "sizes": [
+        35,
+        35,
+        35
+      ],
+      "test_windows": [
+        2,
+        3
+      ]
+    },
+    "realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv": {
+      "all_windows": 1,
+      "hold": "timestamp_order"
+    },
+    "realAWSCloudwatch/ec2_disk_write_bytes_c0d644.csv": {
+      "all_windows": 3,
+      "count": {
+        "events": [
+          [
+            "ec2_disk_write_bytes_c0d644#1",
+            "ec2_disk_write_bytes_c0d644#2"
+          ],
+          [
+            "ec2_disk_write_bytes_c0d644#1",
+            "ec2_disk_write_bytes_c0d644#2"
+          ],
+          [
+            "ec2_disk_write_bytes_c0d644#1",
+            "ec2_disk_write_bytes_c0d644#2"
+          ]
+        ],
+        "found": [
+          2,
+          2,
+          2
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          43,
+          43,
+          43
+        ]
+      },
+      "ewma": true,
+      "excluded": {},
+      "fraction": {
+        "events": [
+          [
+            "ec2_disk_write_bytes_c0d644#1",
+            "ec2_disk_write_bytes_c0d644#2"
+          ],
+          [
+            "ec2_disk_write_bytes_c0d644#1",
+            "ec2_disk_write_bytes_c0d644#2"
+          ],
+          [
+            "ec2_disk_write_bytes_c0d644#1",
+            "ec2_disk_write_bytes_c0d644#2"
+          ]
+        ],
+        "found": [
+          2,
+          2,
+          2
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          10,
+          10,
+          10
+        ]
+      },
+      "hold": null,
+      "k": 43,
+      "k20": 10,
+      "possible_99": false,
+      "seconds": 1357,
+      "sizes": [
+        46,
+        46,
+        43
+      ],
+      "test_windows": [
+        1,
+        2,
+        3
+      ]
+    },
+    "realAWSCloudwatch/ec2_network_in_257a54.csv": {
+      "all_windows": 1,
+      "hold": "irregular"
+    },
+    "realAWSCloudwatch/ec2_network_in_5abac7.csv": {
+      "all_windows": 2,
+      "hold": "timestamp_order"
+    },
+    "realAWSCloudwatch/elb_request_count_8c0756.csv": {
+      "all_windows": 2,
+      "hold": "irregular"
+    },
+    "realAWSCloudwatch/grok_asg_anomaly.csv": {
+      "all_windows": 3,
+      "count": {
+        "events": [
+          [
+            "grok_asg_anomaly#3"
+          ],
+          [
+            "grok_asg_anomaly#3"
+          ],
+          [
+            "grok_asg_anomaly#3"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          48,
+          48,
+          48
+        ]
+      },
+      "ewma": true,
+      "excluded": {
+        "1": "before",
+        "2": "before"
+      },
+      "fraction": {
+        "events": [
+          [
+            "grok_asg_anomaly#3"
+          ],
+          [
+            "grok_asg_anomaly#3"
+          ],
+          [
+            "grok_asg_anomaly#3"
+          ]
+        ],
+        "found": [
+          1,
+          1,
+          1
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          10,
+          10,
+          10
+        ]
+      },
+      "hold": null,
+      "k": 48,
+      "k20": 10,
+      "possible_99": false,
+      "seconds": 2387,
+      "sizes": [
+        48,
+        48,
+        76
+      ],
+      "test_windows": [
+        3
+      ]
+    },
+    "realAWSCloudwatch/iio_us-east-1_i-a2eb1cd9_NetworkIn.csv": {
+      "all_windows": 2,
+      "count": {
+        "events": [
+          [],
+          [],
+          []
+        ],
+        "found": [
+          0,
+          0,
+          0
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "ewma": true,
+      "excluded": {
+        "1": "before",
+        "2": "before"
+      },
+      "fraction": {
+        "events": [
+          [],
+          [],
+          []
+        ],
+        "found": [
+          0,
+          0,
+          0
+        ],
+        "gained": [],
+        "lost": [],
+        "reviewed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hold": null,
+      "k": 0,
+      "k20": 0,
+      "possible_99": false,
+      "seconds": 0,
+      "sizes": [
+        0,
+        0,
+        0
+      ],
+      "test_windows": []
+    },
+    "realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv": {
+      "all_windows": 2,
+      "hold": "irregular"
+    },
+    "realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv": {
+      "all_windows": 2,
+      "hold": "shewhart_calibration"
+    }
+  },
+  "k": 99,
+  "k20": 45,
+  "lock_sha256_lf": "aa58389feae4164d1860c8a946d3178019435d4d3e51caada50f45fa33da3da6",
+  "possible_99": true,
+  "protocol": "dea893bb5e6617f2c667aa251e3b3ceb3f81f444",
+  "provenance": {
+    "baseline": "d1bce509caefeaf9b2f5b7a39e7b6409c0f88b4d",
+    "protocol": "dea893bb5e6617f2c667aa251e3b3ceb3f81f444",
+    "source_sha256_lf": {
+      "aws_review.py": "e7bdbbfab9adb79be86543b91eab587599aa6c20e86ff63c84733bc27795af76",
+      "evaluate.py": "548d8051865811aa5e04f36a0650680143a9250dfea1131519558a976f328568",
+      "evidence.py": "0234ecbfe62b3b577b9de2c2b806f6b52df444e16297446c727c0d0548183c04",
+      "fusion.py": "0c5079010dfbff4a6230fbbee0aff7244d432fdbe58e1404394f735c5fafc888",
+      "review_allocation.py": "0544afa82561ea38468ce1f746c50d829a66fb531109bdb84c60696eb8a6ec6f",
+      "temporal_rules.py": "08030efb5ccbc19dc45629a50415c8c327979fd7f1293cd548349c914dae7f9a",
+      "time_budget.py": "5fb9e7ff7aad6e628a2d7ead7632cd00bed77b552ec517cff1655b51a686ac6c"
+    }
+  },
+  "seconds": 4105,
+  "sizes": [
+    221,
+    221,
+    301
+  ],
+  "source": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140"
+}

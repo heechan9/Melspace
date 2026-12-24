@@ -50,7 +50,14 @@
       same(calc.added,ref.fusion.added);same(calc.lost,ref.fusion.lost);
     }
   }
-  if(typeof module!=='undefined'){module.exports={build,select,verify};return;}
+  function optionalTrial(init,lists,pool,combined){
+    if(typeof init!=='function')return false;
+    try{
+      init([lists[1],lists[2]],[pool,combined]);
+      return true;
+    }catch{return false;}
+  }
+  if(typeof module!=='undefined'){module.exports={build,select,verify,optionalTrial};return;}
   const el=id=>document.getElementById('lab-'+id);
   const text=(id,s)=>el(id).textContent=s;
   const labels=['긴 알림부터','채널 순환','결합 후 순환'];
@@ -144,6 +151,8 @@
       const r=JSON.parse(new TextDecoder().decode(buf));
       const {combined,lists}=build(pool,temporal,window.labQueues);
       verify(lists,r);charts(lists);practice(pool,combined,lists);
+      const pilot=document.getElementById('blind-box');
+      if(pilot)pilot.hidden=!optionalTrial(window.startTrial,lists,pool,combined);
       const u=r.rechecks.union, o=u.observed;
       text('repeat','결합 경보가 20시점 연속 켜질 때마다 다시 보면 전체 알림 '+o.opens+'건에 '+fmt(o.reminders)+'건이 더 붙어요. 전부 살펴볼 때 '+o.before+'개에서 '+o.after+'개로 늘어요. 99건 제한은 적용하지 않았어요. 모의 결측을 넣자 최초 알림은 '+u.simulated.opens+'건이 됐어요.');
       models('NASA 50채널',r.point_models);models('NAB 주 평가',r.external.primary);models('NAB 보조 분석',r.external.supplemental);

@@ -1,0 +1,419 @@
+{
+  "channels": {
+    "realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            55,
+            49,
+            41
+          ],
+          "threshold": null
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            16,
+            13,
+            9
+          ],
+          "threshold": 3
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            3,
+            3,
+            3
+          ],
+          "threshold": 3
+        }
+      },
+      "center": 0.12393052109181142,
+      "fit_n": 806,
+      "hold": null,
+      "rows": 4032,
+      "scale": 0.08752068865749495,
+      "sha256": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9",
+      "split": 1612,
+      "validation_observed": 805
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            99,
+            76,
+            48
+          ],
+          "threshold": null
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            36,
+            15,
+            4
+          ],
+          "threshold": 3
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            9,
+            5,
+            2
+          ],
+          "threshold": 3
+        }
+      },
+      "center": 1.815806451612903,
+      "fit_n": 806,
+      "hold": null,
+      "rows": 4032,
+      "scale": 0.09906194690588617,
+      "sha256": "8942e498de7b40f1b4a6d802755592c09b8fb73ce8f658763a09cb9ea1ea94ac",
+      "split": 1612,
+      "validation_observed": 805
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            216,
+            134,
+            105
+          ],
+          "threshold": null
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            9,
+            1,
+            0
+          ],
+          "threshold": 3
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            1,
+            1,
+            0
+          ],
+          "threshold": 3
+        }
+      },
+      "center": 46.42255583126551,
+      "fit_n": 806,
+      "hold": null,
+      "rows": 4032,
+      "scale": 3.7097421582543886,
+      "sha256": "01613e6f632d067f11a5dfd40a188b0789752b388d9bc77a398bd06333878a76",
+      "split": 1612,
+      "validation_observed": 805
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_77c1ca.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            61,
+            36,
+            7
+          ],
+          "threshold": 6
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            24,
+            6,
+            0
+          ],
+          "threshold": 3
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            4,
+            0,
+            0
+          ],
+          "threshold": 3
+        }
+      },
+      "center": 11.278369727047146,
+      "fit_n": 806,
+      "hold": null,
+      "rows": 4032,
+      "scale": 28.04675212626368,
+      "sha256": "90ceabd570b449241ee24ff8a116a793979b7671ce4490707311bfea0e0aae1f",
+      "split": 1612,
+      "validation_observed": 805
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_825cc2.csv": {
+      "hold": "irregular",
+      "rows": 4032,
+      "sha256": "d768419037c9db269343822957314f57ee21a7d9a4d41df2add0d1ba45ba84de",
+      "split": 1612
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_ac20cd.csv": {
+      "hold": "irregular",
+      "rows": 4032,
+      "sha256": "749a15c2e1a4543c21fee9cbf3338cd8a7ed5f5f8a1308b9b099b06c2c66e66b",
+      "split": 1612
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_c6585a.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            57,
+            51,
+            45
+          ],
+          "threshold": null
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            17,
+            13,
+            10
+          ],
+          "threshold": 3
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            3,
+            3,
+            3
+          ],
+          "threshold": 3
+        }
+      },
+      "center": 0.08838957816377171,
+      "fit_n": 806,
+      "hold": null,
+      "rows": 4032,
+      "scale": 0.08569767510603539,
+      "sha256": "d936cea74682ed43ac96b778352d7de294c0b0c168f4a7e6817162346cdb28c1",
+      "split": 1612,
+      "validation_observed": 805
+    },
+    "realAWSCloudwatch/ec2_cpu_utilization_fe7f93.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            395,
+            348,
+            295
+          ],
+          "threshold": null
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            102,
+            77,
+            54
+          ],
+          "threshold": null
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            46,
+            40,
+            14
+          ],
+          "threshold": 4
+        }
+      },
+      "center": 4.7821240694789084,
+      "fit_n": 806,
+      "hold": null,
+      "rows": 4032,
+      "scale": 10.814317047873011,
+      "sha256": "f3433f8171f4dcea86c0c7af9996d0f166f812fa0f4567f1d5cd85d2d2cd69b4",
+      "split": 1612,
+      "validation_observed": 805
+    },
+    "realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv": {
+      "hold": "timestamp_order",
+      "rows": 4730,
+      "sha256": "ce3d6c6a652ed7c31a6dd3727a36e128fcac6fb2381c63267ad0fbc02eccd9df",
+      "split": 1892
+    },
+    "realAWSCloudwatch/ec2_disk_write_bytes_c0d644.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            30,
+            0,
+            0
+          ],
+          "threshold": 4
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            7,
+            0,
+            0
+          ],
+          "threshold": 3
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            9,
+            7,
+            5
+          ],
+          "threshold": 3
+        }
+      },
+      "center": 17654946.218362283,
+      "fit_n": 806,
+      "hold": null,
+      "rows": 4032,
+      "scale": 71391191.65486556,
+      "sha256": "a0e734a66098bb81833835f0839dadafbc8ae829c51494670ee8849e46eb5b63",
+      "split": 1612,
+      "validation_observed": 805
+    },
+    "realAWSCloudwatch/ec2_network_in_257a54.csv": {
+      "hold": "irregular",
+      "rows": 4032,
+      "sha256": "39104b08f2e0a673b5137eb7681897fcadf0955fedf565740a6a94edc63a81a4",
+      "split": 1612
+    },
+    "realAWSCloudwatch/ec2_network_in_5abac7.csv": {
+      "hold": "timestamp_order",
+      "rows": 4730,
+      "sha256": "c27ef93f582af63bf42e80d804764cbe64ae987620f3cfab5477d6ebb3c6157e",
+      "split": 1892
+    },
+    "realAWSCloudwatch/elb_request_count_8c0756.csv": {
+      "hold": "irregular",
+      "rows": 4032,
+      "sha256": "74c26574a01ca9fb89dddb5021e2e13c3a93eb25dc640438a9acb1ceb00f1021",
+      "split": 1612
+    },
+    "realAWSCloudwatch/grok_asg_anomaly.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            520,
+            466,
+            437
+          ],
+          "threshold": null
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            130,
+            64,
+            38
+          ],
+          "threshold": 5
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            33,
+            17,
+            6
+          ],
+          "threshold": 3
+        }
+      },
+      "center": 33.50443637445888,
+      "fit_n": 924,
+      "hold": null,
+      "rows": 4621,
+      "scale": 1.01103296863661,
+      "sha256": "86a0abe9d58e376858d2fd4f4a438f1997e24c64a09e5af03accd4e1b372ac47",
+      "split": 1848,
+      "validation_observed": 923
+    },
+    "realAWSCloudwatch/iio_us-east-1_i-a2eb1cd9_NetworkIn.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            0,
+            0,
+            0
+          ],
+          "threshold": 4
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            0,
+            0,
+            0
+          ],
+          "threshold": 3
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            0,
+            0,
+            0
+          ],
+          "threshold": 3
+        }
+      },
+      "center": 7098956.628225806,
+      "fit_n": 248,
+      "hold": null,
+      "rows": 1243,
+      "scale": 9264217.71078902,
+      "sha256": "f115fbe6542159eed5612445bfa620708a28ab6b41349d1432bb15c3a3b8414d",
+      "split": 497,
+      "validation_observed": 248
+    },
+    "realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv": {
+      "hold": "irregular",
+      "rows": 4032,
+      "sha256": "d5df979ef85928769a016cd0f935919d8c2a113926e21e1eb3a5001d688760e2",
+      "split": 1612
+    },
+    "realAWSCloudwatch/rds_cpu_utilization_e47b3b.csv": {
+      "calibration": {
+        "cusum": {
+          "grid_alarm_counts": [
+            666,
+            666,
+            666
+          ],
+          "threshold": null
+        },
+        "ewma": {
+          "grid_alarm_counts": [
+            666,
+            666,
+            666
+          ],
+          "threshold": null
+        },
+        "shewhart": {
+          "grid_alarm_counts": [
+            667,
+            658,
+            523
+          ],
+          "threshold": null
+        }
+      },
+      "center": 13.670265508684864,
+      "fit_n": 806,
+      "hold": "shewhart_calibration",
+      "rows": 4032,
+      "scale": 0.4908444785147068,
+      "sha256": "6b712b922ab3b3404c5a629d64a570c390c99471ee8b9b0ff7665f553fda92c1",
+      "split": 1612,
+      "validation_observed": 805
+    }
+  },
+  "provenance": {
+    "baseline": "d1bce509caefeaf9b2f5b7a39e7b6409c0f88b4d",
+    "protocol": "dea893bb5e6617f2c667aa251e3b3ceb3f81f444",
+    "source_sha256_lf": {
+      "aws_review.py": "e7bdbbfab9adb79be86543b91eab587599aa6c20e86ff63c84733bc27795af76",
+      "evaluate.py": "548d8051865811aa5e04f36a0650680143a9250dfea1131519558a976f328568",
+      "evidence.py": "0234ecbfe62b3b577b9de2c2b806f6b52df444e16297446c727c0d0548183c04",
+      "fusion.py": "0c5079010dfbff4a6230fbbee0aff7244d432fdbe58e1404394f735c5fafc888",
+      "review_allocation.py": "0544afa82561ea38468ce1f746c50d829a66fb531109bdb84c60696eb8a6ec6f",
+      "temporal_rules.py": "08030efb5ccbc19dc45629a50415c8c327979fd7f1293cd548349c914dae7f9a",
+      "time_budget.py": "5fb9e7ff7aad6e628a2d7ead7632cd00bed77b552ec517cff1655b51a686ac6c"
+    }
+  }
+}
