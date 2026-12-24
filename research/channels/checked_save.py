@@ -42,6 +42,7 @@ def publish(path, result):
     path = Path(path)
     payload = encode(result)
     verify(payload, result)
+    path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(dir=path.parent, suffix='.partial')
     tmp = Path(name)
     try:

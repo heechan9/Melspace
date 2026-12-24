@@ -16,11 +16,12 @@ The 99-alert comparison is primary. The AWS 45-alert comparison is secondary. Ti
 
 ## Independent release check
 
-Run both commands at the repository root before publishing.
+Release validation requires Node.js 18+ and Python 3.10+. Run all three commands at the repository root before publishing.
 
 ~~~sh
 node public-demo/build.cjs --check
 python public-demo/audit.py
+python -m unittest discover -s public-demo
 ~~~
 
 The build pins the four LF-normalized input snapshots before parsing. The Python check independently compares channel totals, AWS event sets, NASA paired counts and time costs against all seven rows. It reads the static assignment as JSON without executing it. An intentional change requires a reviewed snapshot update in both checks. These are release checks and do not monitor a live browser.

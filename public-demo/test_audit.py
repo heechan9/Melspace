@@ -24,6 +24,11 @@ class AuditTest(unittest.TestCase):
         for name in ('fusion','time_budget','aws_review','review_allocation'):
             shutil.copy(src/'results/channels'/(name+'.json'), self.reports)
 
+        audit(self.root)
+        self.node = shutil.which('node')
+        self.assertIsNotNone(self.node, 'Node.js is required for release validation')
+        subprocess.run([self.node, self.demo/'build.cjs', '--check'], check=True, capture_output=True)
+
     def test_exchange_rows(self):
         path = self.demo/'site/data.js'
         data = json.loads(path.read_text().split(' = ')[1].strip()[:-1])
@@ -45,7 +50,6 @@ class AuditTest(unittest.TestCase):
             path.write_text(json.dumps(report))
             with self.assertRaisesRegex(ValueError,'AWS event ID mismatch'):
                 audit(self.root)
-            if shutil.which('node'):
-                p = subprocess.run(['node',self.demo/'build.cjs','--check'],capture_output=True)
-                self.assertNotEqual(p.returncode,0)
-                self.assertIn(b'aws_review source snapshot changed',p.stderr)
+            p = subprocess.run([self.node, self.demo/'build.cjs', '--check'], capture_output=True)
+            self.assertNotEqual(p.returncode, 0)
+            self.assertIn(b'aws_review source snapshot changed', p.stderr)

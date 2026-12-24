@@ -28,6 +28,8 @@ class FeedbackTest(unittest.TestCase):
 
     def test_two_distinct_channels_then_fill(self):
         rows, _, slots = replay(self.pool, lambda t: t.channel == 'A', 1, 2)
+        self.assertEqual([len(row) for row in rows], [11]*9)
+        self.assertEqual(len(set(sum(rows, []))), 99)
         self.assertEqual(slots, [2]*9)
         self.assertEqual([t.channel for t in rows[1][:2]], ['C', 'A'])
         self.assertEqual({t.channel for t in rows[1][2:]}, {'A'})
@@ -65,7 +67,7 @@ class ReplayTest(unittest.TestCase):
 
     def test_no_overwrite_and_cleanup(self):
         with tempfile.TemporaryDirectory() as td:
-            path = Path(td)/'report.json'
+            path = Path(td)/'new'/'run'/'report.json'
             with patch('checked_save.os.link', side_effect=OSError('unsupported')):
                 with self.assertRaises(OSError):
                     publish(path, {'n':1})
