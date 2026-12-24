@@ -26,6 +26,25 @@
         <p>같은 채널에서 시작점이 이상 구간 안에 들어간 사건만 세요. # 뒤 숫자는 파일에 적힌 구간 번호예요.</p>
       </div>
     </div>
+    <details class="lab-pane" id="blind-box"><summary>방법을 가리고 시간 재기 · 12건</summary>
+      <p>시작을 누른 뒤 50칸을 왼쪽부터 보세요. 큰 점이 끊겼다가 다시 나오면 ‘다시 켜짐’, 아니면 ‘한 번만’을 누르세요. 줄이 바뀌면 다음 줄로 이어서 읽어요.</p>
+      <p>두 방식의 첫 99건에서 시작점이 겹치지 않게 6건씩 섞어요. 탭을 떠나거나 접으면 해당 시도를 취소하고 다시 재요. 결과는 이 브라우저에서만 처리하며 새로고침하면 사라져요.</p>
+      <div class="lab-toolbar"><button id="blind-start">다음 문제 시작</button><output id="blind-progress"></output><button id="blind-reset">처음부터 새로 섞기</button></div>
+      <div id="blind-bits"></div>
+      <div class="lab-toolbar"><button id="blind-yes">다시 켜짐</button><button id="blind-no">한 번만</button></div>
+      <p id="blind-cancelled" hidden role="status">이번 시도가 취소됐어요. 다시 시작하세요.</p>
+      <p>완료하면 센서 순환과 이동평균 추가 순으로 평균 시간과 정답 수가 나와요. 짧은 패턴 판독 시간만 재며 현장 점검 시간으로 환산하지 않아요.</p>
+      <output id="blind-result"></output>
+      <a hidden id="blind-save" download="MelSpace_session.json">내 기록 저장 ↓</a>
+    </details>
+    <details class="lab-pane"><summary>다른 데이터에서는? · AWS 기록 17개</summary>
+      <p>NAB의 AWS 기록 중 9개에서 이상 사건 11개를 비교했어요. 간격 불규칙 5개, 시각 순서 문제 2개, 기준 설정 실패 1개는 보류했어요.</p>
+      <p>각 줄은 오래 울린 순서, 센서 순환, 이동평균 추가 순으로 찾은 사건 수예요.</p>
+      <p>99건씩　·　7 / 11　→　9 / 11　→　9 / 11</p>
+      <p>45건씩　·　5 / 11　→　6 / 11　→　8 / 11</p>
+      <p>가상 4,105초　·　7 / 11　→　9 / 11　→　8 / 11</p>
+      <p>45건은 기존 알림 221건의 20%를 올림한 값이에요. 가상 시간 한도에서는 각각 99건, 100건, 55건을 봤어요. 공식 NAB 점수나 위성 성능을 뜻하지 않아요.</p>
+    </details>
     <details class="lab-pane"><summary>알림 한 건씩 보고 직접 시간 재기</summary>
       <p>목록을 고르고 시작하세요. 세로선은 알림 시작, 밝은 칸은 경보가 켜진 시점이에요. 시작 전 최대 10칸과 시작부터 최대 50칸만 보입니다. 판단 후 구간과 겹쳤는지 볼 수 있어요.</p>
       <div class="lab-toolbar"><select id="lab-list" aria-label="연습 순서"><option value="1">채널 순환</option><option value="2">결합 후 순환</option><option value="0">길이순</option></select>

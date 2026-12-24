@@ -50,3 +50,9 @@ Claude와 Gemini는 공개 집계와 계산 절차를 각각 검토했다. 검�
 저장소 루트에서 `node research/replay/check.cjs --source-only`로 결과 묶음과 합성 경계 조건을 검사한다. 실제 배포 디렉터리가 있으면 `node research/replay/check.cjs /path/to/dist`로 배포 JSON 및 JS를 공개 자료와 바이트 단위로 대조한다. 누락되거나 오래된 파일은 실패한다. 호스트 쪽에서는 별도로 기존 점검 결과와 400단계 재생을 대조한다. 점검 연습 시간은 브라우저 메모리에서만 처리하고 연구 결과에 반영하지 않는다.
 
 예상대로 일부 사건을 잃고 총수는 늘었다. 시간 제약을 함께 보면 결론이 달라졌다. Codex가 구현하고 Cubic의 입력 식별과 외부 구간 번호 지적, GitHub Copilot의 집계 해석 검토를 반영했다. 외부 AI가 원본을 재실행한 결과로 보지 않는다.
+
+## 한·영 결과 이미지와 시간 실험
+
+저장소 루트에서 `node research/replay/check.cjs --source-only`를 실행하면 검증 통과 후 results/local-reports에 한글과 영문 SVG가 생성된다. MELSPACE_LANG 환경변수는 ko, en, both 중 선택하며 기본은 both다. MELSPACE_OUTPUT으로 폴더를 바꿀 수 있다. 기존 NASA 결과 세 파일을 읽는 전용 보고서다. 파일럿이나 임의 입력의 결과로 재사용하지 않는다. 기준은 [d1bce50](https://github.com/heechan9/Melspace/tree/d1bce509caefeaf9b2f5b7a39e7b6409c0f88b4d/results/channels)이다.
+
+호스트에서 trial.js를 lab.js보다 먼저 로드한다. 별도 12건 패턴 판독은 두 순환 목록의 앞 99건 중 50칸을 표시할 수 있는 알림에서 6건씩 채널·시작점 중복 없이 무작위로 고른다. 배정 방식과 사건 라벨을 가리고 경보가 꺼졌다 다시 켜지는지 답한다. 중단은 choice=null로 남기며 재시도한다. 완료 후 평균과 정답 수를 표시하고 로컬 JSON을 저장할 수 있다. 새로고침·초기화하면 기록이 사라진다. 서버 전송이 없고 참여자 수와 신원도 확인하지 않는다. 반복 노출, 기기 차이와 문제 난이도 차이가 있다. 집계 화면의 가상 비용을 덮어쓰지 않는다. 실제 참가자 자료는 아직 수집하지 않았다.
