@@ -114,3 +114,17 @@ footer a{margin-left:auto;white-space:nowrap}
  .rule{gap:10px}.caption{flex-wrap:wrap;gap:7px}.caption span,.label small{font-size:13px}
  h3{font-size:22px}footer{flex-wrap:wrap;gap:10px}footer span{order:2;width:100%}
 }
+.switch button[aria-pressed=true]:hover{background:#b6f3fa;color:#042130}
+.bar a,#lang{white-space:nowrap}
+@media(max-width:350px){
+ .bar{gap:9px;font-size:13px}.logo{font-size:18px;gap:3px}.logo img{width:25px}
+ #lang{padding:6px 8px}
+ .actions{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+ .actions a{display:grid;place-items:center;font-size:13px;padding:9px 4px}
+ .controls,.plot,aside,.experiment>div,.rule{padding:13px}
+}
+dialog{width:min(920px,94vw);max-height:92dvh;background:#0c1626;color:var(--ink);border:1px solid #435674;border-radius:14px;padding:15px}
+dialog::backdrop{background:#030813da}
+dialog img{display:block;width:100%;height:auto;border-radius:8px}
+dialog .actions{justify-content:flex-end;margin:14px 0 0}
+dialog p{font-size:14px;margin:10px 0 0}

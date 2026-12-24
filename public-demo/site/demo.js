@@ -10,6 +10,8 @@ const tr=(ko,eng)=>en?eng:ko;
 const number=n=>n.toLocaleString('en-US');
 const labels=()=>tr(['오래 울린 알림부터','센서별로 번갈아','번갈아 + 이동평균'],['Longest first','Round-robin','Rotation + EWMA']);
 const copy={
+ tip:['현재 조건으로 만든 결과 이미지예요. 휴대폰에서는 이미지를 길게 눌러 저장할 수도 있어요.','This image uses your selected settings. On mobile, you can also press and hold the image to save it.'],
+ close:['닫기','Close'],download:['PNG 저장 ↓','Download PNG ↓'],
  compare:['결과 비교','Compare'],practice:['알림 묶기','Group alerts'],method:['평가 방법','Methods'],
  intro:['위성과 화성 탐사차가 보내온 센서 기록에서 어떤 이상부터 살펴볼까요? 멜스페이스는 NASA 공개 기록에서 이상 신호를 찾고, 알림 점검 순서에 따라 놓치는 사건이 어떻게 달라지는지 연구합니다.',
  'Which alerts would you check first? MelSpace studies unusual signals in NASA satellite and Mars rover records. See how the order of review changes which events you might miss.'],
@@ -157,8 +159,20 @@ $('save').onclick=()=>{
  line(nasa?tr('시험 구간 극값으로 변환된 과거 자료예요. 99건에서 새로 찾은 6개 중 3개는 한 센서에서 나왔어요.','Test-extrema scaling. One channel accounts for 3 of the 6 gains at 99 alerts.'):tr('과거 자료의 사후 비교예요. 99건 주 비교에서 두 순환 방식은 같은 9개 사건을 찾았어요.','Retrospective study. Both rotations found the same 9 events at 99 alerts.'),75,763,28,muted);
  line($('contrast').textContent,75,819,26,muted);
  line('github.com/heechan9/Melspace   ·   7a14eae   /   '+(nasa?'review_allocation + fusion + time_budget':'aws_review'),75,892,24,cyan);
- const a=document.createElement('a');
+ const a=$('download');
  a.download='MelSpace_'+(nasa?'NASA':'AWS')+'_'+(limit?limit+'s':r.checked[0]+'alerts')+'_'+document.documentElement.lang+'.png';
- a.href=canvas.toDataURL('image/png');
- a.click();
+ canvas.toBlob(blob=>{
+   const source=blob?URL.createObjectURL(blob):canvas.toDataURL('image/png');
+   a.href=source;
+   $('preview').src=source;
+   $('preview').alt=heading()+' · '+budget+' · '+r.found.join(' / ');
+   $('export').showModal();
+ },'image/png');
+};
+$('close').onclick=()=>$('export').close();
+$('export').onclose=()=>{
+ const a=$('download');
+ if(a.href.startsWith('blob:'))URL.revokeObjectURL(a.href);
+ a.removeAttribute('href');
+ $('preview').removeAttribute('src');
 };
