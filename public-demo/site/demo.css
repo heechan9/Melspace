@@ -228,7 +228,7 @@ summary{padding:3px 0;min-height:40px;line-height:1.6}
  .controls{display:grid;grid-template-columns:1fr;gap:12px;padding:15px}
  .save{width:max-content;min-height:44px;padding:6px 10px}
  #modes{width:100%}
- #modes button{min-height:44px;font-size:14px;padding:5px 7px}
+ #modes button{min-width:0;min-height:44px;font-size:14px;padding:5px 7px;overflow-wrap:anywhere}
  .plot,aside,.experiment>div,.rule{padding:16px}
  .block{border-radius:11px;margin-top:14px}
  .bar-row{grid-template-columns:1fr 53px;gap:4px 6px;margin-top:18px}

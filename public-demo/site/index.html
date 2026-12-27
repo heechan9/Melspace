@@ -14,7 +14,7 @@
 <a class="skip" href="#compare"><span lang="ko">결과 비교로 바로 이동</span><span lang="en">Skip to comparison</span></a>
 <header><div class="wide bar">
 <a class="logo" href="#top"><img src="orbit.svg" width="39" height="39" alt="">MelSpace</a>
-<nav aria-label="Sections"><a href="#compare" data-k="compare">결과 비교</a><a href="#group" data-k="practice">알림 묶기</a><a href="#method" data-k="method">평가 방법</a></nav>
+<nav><a href="#compare" data-k="compare">결과 비교</a><a href="#group" data-k="practice">알림 묶기</a><a href="#method" data-k="method">평가 방법</a></nav>
 <a class="git" href="https://github.com/heechan9/Melspace" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 <button id="lang" lang="en">English</button>
 </div></header>
@@ -42,12 +42,12 @@
 <section class="wide" id="compare" tabindex="-1">
 <div class="section-head"><div><div class="tag">01  /  REVIEW STRATEGIES</div>
 <h2 data-k="question">어떤 순서로 보면 이상을 덜 놓칠까요?</h2></div>
-<div class="dataset-select"><span class="control-label" lang="ko">데이터 선택</span><span class="control-label" lang="en">Dataset</span><div class="switch" id="dataset" role="group" aria-label="Dataset">
+<div class="dataset-select"><div id="dataset-label"><span class="control-label" lang="ko">데이터 선택</span><span class="control-label" lang="en">Dataset</span></div><div class="switch" id="dataset" role="group" aria-labelledby="dataset-label">
 <button data-d="nasa" aria-pressed="true">NASA</button><button data-d="cloud" aria-pressed="false">AWS</button>
 </div></div></div>
 <p id="source"></p>
 <div class="block">
-<div class="controls"><div class="budget-select"><span class="control-label" lang="ko">비교 기준</span><span class="control-label" lang="en">Review budget</span><div class="switch" role="group" id="modes" aria-label="Review budget"></div></div>
+<div class="controls"><div class="budget-select"><div id="modes-label"><span class="control-label" lang="ko">비교 기준</span><span class="control-label" lang="en">Review budget</span></div><div class="switch" role="group" id="modes" aria-labelledby="modes-label"></div></div>
 <button class="save" id="save"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-k="save">결과 이미지 저장</span></button></div>
 <div id="panel" aria-live="polite" aria-atomic="true">
 <div class="plot"><div class="caption"><b data-k="found">확인한 이상 사건</b><span id="total"></span></div><div id="rows"></div></div>
@@ -57,7 +57,7 @@
 <div class="rule"><p id="rule"></p><label id="overhead"><span data-k="fixed">건당 기본 시간</span>
 <select id="cost"><option value="10">10 s</option><option value="30" selected>30 s</option><option value="60">60 s</option></select></label></div>
 </div>
-<div class="insight-note"><span class="control-label" lang="ko">조건에 따라 결과가 달라요</span><span class="control-label" lang="en">Results depend on the budget</span><p id="contrast"></p></div>
+<div class="insight-note"><span class="control-label" lang="ko">고정 비교 예시 · 시간 조건은 건당 30초 기준</span><span class="control-label" lang="en">Fixed reference · time case assumes 30 s per alert</span><p id="contrast"></p></div>
 </section>
 <section id="group" class="wide">
 <div class="tag">02  /  ALERT GROUPING</div>
