@@ -128,3 +128,122 @@ dialog::backdrop{background:#030813da}
 dialog img{display:block;width:100%;height:auto;border-radius:8px}
 dialog .actions{justify-content:flex-end;margin:14px 0 0}
 dialog p{font-size:14px;margin:10px 0 0}
+
+/* Mission-control visual concept; existing evidence and interactive JS unchanged. */
+:root{
+ --ink:#f5f7fc;--muted:#bac6d8;--aqua:#83dce6;--gold:#ffd39a;
+ --sheet:#111b2a;--line:#35445a;
+}
+body{background:#090f1b;font-size:17px;line-height:1.65}
+.wide{width:min(1120px,92%)}
+header{background:#0b1320;border-bottom:1px solid #384658}
+.bar{gap:22px;min-height:76px}
+.logo{font-size:25px;color:#f7faff;letter-spacing:-.045em}
+nav a,.git{display:inline-flex;align-items:center;min-height:44px}
+nav a{padding:4px 0;color:#d8e3f1}
+#lang{min-height:44px;min-width:84px;font-size:14px}
+.skip{position:fixed;left:16px;top:-100px;background:#dceef5;color:#0b1320;padding:12px 18px;border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+html:lang(ko) [lang="en"]:is(.skip span,.research-pill span,.control-label){display:none}
+html:lang(en) [lang="ko"]:is(.skip span,.research-pill span,.control-label){display:none}
+.hero{position:relative;background:
+ linear-gradient(90deg,#090f1bf5 6%,#090f1bdc 35%,#090f1b78 64%,#090f1b18 100%),
+ linear-gradient(0deg,#090f1b 0%,transparent 30%),url(space-horizon.webp) 64% 60%/cover no-repeat;
+ border-bottom:1px solid #24354b}
+.hero:after{content:"";position:absolute;pointer-events:none;inset:auto 0 0;height:50px;background:linear-gradient(0deg,#090f1b,transparent)}
+.hero-in{padding:42px 0 46px}
+.intro{position:relative;z-index:1;width:64%;max-width:620px}
+.hero .tag{color:#a8dbe0;font-size:12px;letter-spacing:.1em}
+.hero .tag:before{width:20px}
+.research-pill{display:inline-flex;margin:14px 0 0;align-items:center;font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.015em;color:#c5d5e9;border:1px solid #60758b;border-radius:5px;padding:6px 10px;background:#101c2bd1}
+h1{font-size:clamp(48px,5vw,70px);letter-spacing:-.055em;margin:9px 0 12px}
+.intro p{font-size:17px;color:#e2e9f5;max-width:58ch}
+.hero-orbit{opacity:.65;right:1%;width:34%;top:14%}
+.actions{gap:10px;margin-top:23px}
+.actions a,.actions button,button,select{min-height:44px}
+.actions .primary{font-weight:750;background:#a2e7ed;border-color:#a2e7ed}
+.actions a:not(.primary){background:#131e30db;border-color:#70839a}
+main>section.wide{padding-block:36px 38px}
+#compare{padding-top:32px}
+h2{color:#f5f7fc;line-height:1.25;font-size:clamp(25px,2.45vw,35px)}
+.tag{font-weight:700;color:#93cdd7;letter-spacing:.085em}
+.section-head{align-items:end}
+.control-label{display:block;color:#cbd9eb;font-size:13px;font-weight:650;letter-spacing:.01em;margin-bottom:5px}
+.dataset-select,.budget-select{min-width:0}
+.switch{border-color:#455770;background:#0a1322;padding:4px;border-radius:9px}
+.switch button{min-height:44px;min-width:88px;font-weight:650;border-radius:6px}
+.switch button[aria-pressed=true]{background:#9fe3e9;color:#0a2330;border-color:#9fe3e9}
+.block{border-radius:14px;border:1px solid #42546d;background:#101b2a;box-shadow:0 12px 25px #02050d45}
+.controls{align-items:end;background:#111d2d;padding:14px 24px}
+.save{color:#ade8ee;padding:0 9px;min-height:44px;border:1px solid #51667d;border-radius:8px}
+.save:hover{background:#1b2b40}
+.caption{font-weight:600}
+.caption span,.label small,.rule,#contrast,.legend,footer{color:#bdcadc;font-size:14px}
+.plot,aside,.experiment>div{padding:25px 25px 27px}
+.track{height:23px;gap:2px}
+.track i{background:#334158}
+.bar-row{grid-template-columns:168px minmax(0,1fr) 50px;gap:12px;margin-top:20px}
+.bar-row>strong{font-size:27px}
+aside,.adjust{background:linear-gradient(140deg,#202b3f,#142133)}
+.eyebrow{color:#ffd39a}
+h3{font-size:29px}
+.rule{background:#0c1625}
+.insight-note{margin-top:16px;padding:12px 15px;background:#111c2c;border-left:3px solid #8baebf;border-radius:3px}
+.insight-note .control-label{margin-bottom:2px}
+#contrast{margin:0;font-size:15px}
+#strip i{border-radius:3px}
+#gap{min-height:44px}
+summary{padding:3px 0;min-height:40px;line-height:1.6}
+#method .sources a{padding:7px 0;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:920px){
+ .section-head{align-items:start}
+ .bar-row{grid-template-columns:168px minmax(0,1fr) 48px}
+}
+@media(max-width:700px){
+ .wide{width:92%}
+ .bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px;padding:9px 0 4px}
+ .logo{font-size:22px;min-height:44px}
+ .logo img{width:32px}
+ .git{font-size:13px;grid-column:2;grid-row:1;padding:4px}
+ #lang{grid-column:3;grid-row:1;min-width:65px;padding:6px 9px}
+ nav{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;font-size:13px;border-top:1px solid #27394c}
+ nav a{justify-content:center;padding:7px 4px;text-align:center}
+ .hero{background:linear-gradient(0deg,#090f1b 1%,#090f1bf0 46%,#090f1bb8 68%,#090f1b47 100%),url(space-horizon.webp) 75% 45%/cover no-repeat}
+ .hero-in{padding:24px 0 32px}
+ .intro{width:100%;max-width:none}
+ .hero .tag{font-size:10px}
+ .research-pill{margin-top:10px;font-size:11px}
+ .hero-orbit{width:34%;top:9%;right:0;opacity:.39}
+ h1{font-size:44px;margin:7px 0 10px}
+ .intro p{font-size:16px}
+ .actions{margin-top:18px}
+ .actions a{min-height:44px;text-align:center;padding:10px 12px}
+ #compare{padding-top:25px}
+ main>section.wide{padding-block:27px}
+ h2{font-size:25px;max-width:99%}
+ .section-head{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:8px}
+ .dataset-select{max-width:100%}
+ #dataset{display:inline-flex}
+ .control-label{font-size:13px}
+ .controls{display:grid;grid-template-columns:1fr;gap:12px;padding:15px}
+ .save{width:max-content;min-height:44px;padding:6px 10px}
+ #modes{width:100%}
+ #modes button{min-height:44px;font-size:14px;padding:5px 7px}
+ .plot,aside,.experiment>div,.rule{padding:16px}
+ .block{border-radius:11px;margin-top:14px}
+ .bar-row{grid-template-columns:1fr 53px;gap:4px 6px;margin-top:18px}
+ .track{height:19px}
+ .bar-row>strong{font-size:24px}
+ h3{font-size:25px}
+ .insight-note{padding:10px 12px}
+ #contrast{font-size:14px}
+ .caption{line-height:1.35}
+ .rule{align-items:start}
+ span.control-label{max-width:100%}
+}
+@media(max-width:350px){.bar{gap:4px 6px}.logo{font-size:19px}.logo img{width:27px}.git{font-size:12px} #lang{min-width:60px;padding:5px 6px}.actions a{padding:9px 4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* The original mission-deck illustration already contains an orbital trace. */
+.hero-orbit{display:none}
+.hero{background-position: center,center,center 52%}
+@media(max-width:700px){.hero{background-position:center,75% center}}
